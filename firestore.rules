@@ -1,24 +1,24 @@
 rules_version = '2';
 
 // ---------------------------------------------------------------------------
-// REGLAS DE CLOUD FIRESTORE — WALLET UNSAAC
+// REGLAS DE CLOUD FIRESTORE — WALLET UNSAAC (Hito 3)
 //
-// ATENCIÓN: esta es la versión inicial (insegura) del repositorio base.
-// Permite leer y escribir cualquier documento a cualquier cliente. Es una
-// vulnerabilidad deliberada para el Hito 3.
+// Principio de mínimo privilegio: cada usuario autenticado solo puede leer y
+// escribir sus propias transacciones. La ruta deriva del uid de la sesión y las
+// reglas exigen que request.auth.uid coincida con el uid de la ruta.
 //
-// TODO(hito3): reemplazar por reglas que:
-//   1. exijan request.auth != null;
-//   2. comparen request.auth.uid == uid;
-//   3. cubran solo users/{uid}/transactions/{txId};
-//   4. no dejen ningún comodín global ni `if true`.
+//   1. request.auth != null        -> exige sesión autenticada;
+//   2. request.auth.uid == uid     -> aísla los datos por usuario;
+//   3. solo users/{uid}/transactions/{txId} queda cubierta;
+//   4. no hay comodín global ni condiciones `if true`.
 //
-// Luego valida en el emulador o en Firebase Console con dos usuarios.
+// Validar en el emulador o en Firebase Console con dos usuarios distintos.
 // ---------------------------------------------------------------------------
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
+    // Transacciones del usuario: solo su dueño puede leerlas o escribirlas.
+    match /users/{uid}/transactions/{txId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
     }
   }
 }
