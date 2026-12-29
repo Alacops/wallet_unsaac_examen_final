@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Requerido para consultar Open-Meteo (REST) y Firebase Auth/Firestore. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="wallet_unsaac"
         android:name="${applicationName}"

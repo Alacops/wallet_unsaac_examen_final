@@ -43,3 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secretos y credenciales — NUNCA se versionan (EPL-UII)
+android/key.properties
+key.properties
+*.jks
+*.keystore
+keystore/
+**/google-services.json
+android/app/google-services.json
+GoogleService-Info.plist
+*.env
+.env
+serviceAccount*.json

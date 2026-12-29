@@ -1,0 +1,15 @@
+# Plantilla de credenciales de firma de release — Wallet UNSAAC
+#
+# Copia este archivo como `android/key.properties` (NO se versiona) y completa
+# los valores con tu keystore local. Para generar el almacen de claves:
+#
+#   keytool -genkey -v -keystore wallet-release.jks -keyalg RSA -keysize 2048 \
+#     -validity 10000 -alias wallet
+#
+# Luego mueve wallet-release.jks fuera del control de versiones y apunta
+# storeFile a su ruta absoluta o relativa a android/app.
+
+storePassword=CAMBIA_ESTA_CLAVE
+keyPassword=CAMBIA_ESTA_CLAVE
+keyAlias=wallet
+storeFile=../wallet-release.jks
