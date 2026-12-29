@@ -8,15 +8,14 @@ Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
 - **Versión:** `2.0.0+2` (release candidate 2).
 - **Plataforma:** Android (`pe.edu.unsaac.wallet_unsaac`).
 - **Entorno verificado:** Flutter 3.44.9 · Dart 3.12.2.
-- **Estado inicial:** la app arranca en modo demo, `flutter analyze` está
-  limpio y las pruebas base pasan. Las pruebas de aceptación de los hitos 1 a 4
-  fallan en su mayoría a propósito (41 de 46; 5 ya pasan como línea base
-  parcial): son la especificación ejecutable de la evaluación.
+- **Estado final (EPL-UII):** los cinco hitos están completos. `flutter analyze`
+  está limpio y **toda** la suite pasa (base + aceptación + pruebas nuevas de
+  widget y benchmark), con cobertura de líneas ≥ 70 %.
 
-> Este repositorio **no contiene la solución**. Los `TODO(hitoN)` marcan los
-> puntos que debes completar con ayuda de la guía y de la IA generativa. Lee la
-> guía antes de pedir código: el método Devin exige contexto, alcance,
-> criterios de aceptación y verificación.
+> **Entrega de la EPL-UII.** Este repositorio contiene el release candidate 2.0
+> ya resuelto por **Condori, Alain (021501)** aplicando el método Devin con una
+> IA generativa. La trazabilidad prompt → cambio → prueba está en
+> `docs/bitacora_prompts.md` y en el historial de commits (un commit por hito).
 
 ## Inicio rápido
 
@@ -246,22 +245,25 @@ Evita un único commit gigante: impide evaluar el proceso y la autoría.
 - `../02_Plantilla_Informe/`: formato común del informe.
 - `../04_Rubrica/`: rúbrica analítica de 100 puntos.
 
-## Limitaciones conocidas del estado inicial
+## Estado final por hito
 
-- El botón de editar abre el formulario, pero `MovementUpdated` aún no está
-  implementado en el bloc.
-- Al reiniciar la app, la sesión no se restaura (`AuthStarted` pendiente).
-- Las rutas privadas son accesibles sin sesión (`authRedirect` pendiente).
-- En modo Firebase, el repositorio de Firestore lanza `UnimplementedError` y
-  las reglas están abiertas.
-- El clima colapsa todos los errores en un mensaje genérico y el botón
-  «Reintentar» aún no recarga.
-- El panel muestra totales, pero sin filtros efectivos, categorías ni gráficas.
-- No hay firma de release ni permiso de Internet en el manifiesto principal.
-- No se incluyen credenciales ni proyecto Firebase real.
+| Hito | Resultado | Evidencia |
+|---|---|---|
+| H1 · Arquitectura y BLoC | `MovementUpdated` y manejo de errores en los 5 handlers | `hito1_movements_bloc_test.dart` ✓ |
+| H2 · Acceso y rutas | restauración de sesión, `AuthErrorMapper`, guardián `authRedirect` | `hito2_auth_router_test.dart` ✓ |
+| H3 · Firestore y reglas | CRUD reactivo aislado por uid + reglas seguras | `hito3_firestore_repository_test.dart`, `hito3_rules_test.dart` ✓ |
+| H4 · REST y panel | clima resiliente, `DashboardCalculator`, gráficas | `hito4_weather_test.dart`, `hito4_dashboard_test.dart` ✓ |
+| H5 · Calidad y release | pruebas nuevas, cobertura ≥ 70 %, INTERNET, firma condicional, ofuscación | `tool/verificar_entrega.sh`, `docs/` |
 
-Cada limitación corresponde a un hito y a un prompt de la guía. Al terminarlos,
-actualiza este README y los documentos de `docs/` con tus resultados reales.
+## Limitaciones conocidas (alcance académico)
+
+- Firebase real y el AAB firmado se **documentan como evidencia**: no se versiona
+  `google-services.json`, `key.properties` ni `*.jks`, y no se publica en Google
+  Play (pista interna como máximo).
+- La firma de release es condicional: si no existe `android/key.properties`, el
+  build de release cae a la firma de depuración para no bloquear el laboratorio.
+- `lib/firebase_options.dart` conserva los marcadores `REEMPLAZAR_`; la app en
+  modo Firebase se detiene con un mensaje si no se ejecuta `flutterfire configure`.
 
 ## Uso de IA
 
