@@ -213,6 +213,51 @@
   }
   .figcap { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
 
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 14px 0 6px;
+  }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .shots figcaption {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: center;
+  }
+  @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+
+  .arch { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+  .arch-row { display: flex; justify-content: center; }
+  .arch-box {
+    width: 100%; max-width: 560px; text-align: center;
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; font-size: 13px; color: var(--ink);
+    background: var(--paper);
+  }
+  .arch-lbl {
+    display: block; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--granate);
+    margin-bottom: 3px;
+  }
+  .arch-pres { background: color-mix(in srgb, var(--granate) 8%, var(--paper)); }
+  .arch-dom  { background: color-mix(in srgb, var(--granate) 4%, var(--paper)); }
+  .arch-data { background: color-mix(in srgb, var(--muted) 6%, var(--paper)); }
+  .arch-core { background: color-mix(in srgb, var(--muted) 3%, var(--paper)); border-style: dashed; }
+  .arch-arrows {
+    display: flex; justify-content: center; gap: 28px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+  }
+
   .toc { font-size: 14px; }
   .toc ol { list-style: none; padding-left: 0; counter-reset: s; }
   .toc > ol > li { counter-increment: s; margin: 6px 0; }
@@ -394,7 +439,34 @@ chore: linea base del release candidate 2.0</code></pre>
   <h2 id="s4">4. Arquitectura y decisiones de diseño</h2>
 
   <h3>4.1. Arquitectura implementada</h3>
-  <div class="fig">[Insertar diagrama de arquitectura — docs/arquitectura.png]</div>
+  <div class="arch" role="img" aria-label="Diagrama de capas de la arquitectura">
+    <div class="arch-row">
+      <div class="arch-box arch-pres">
+        <span class="arch-lbl">presentation</span>
+        Pages · Widgets · Blocs/Cubits
+      </div>
+    </div>
+    <div class="arch-arrows"><span>▼ eventos</span><span>estados ▲</span></div>
+    <div class="arch-row">
+      <div class="arch-box arch-dom">
+        <span class="arch-lbl">domain</span>
+        Entities · Repositories (contratos) · Services
+      </div>
+    </div>
+    <div class="arch-arrows"><span>▲ implementa</span></div>
+    <div class="arch-row">
+      <div class="arch-box arch-data">
+        <span class="arch-lbl">data</span>
+        Firestore · Firebase Auth · HTTP (Open-Meteo) · In-memory
+      </div>
+    </div>
+    <div class="arch-row">
+      <div class="arch-box arch-core">
+        <span class="arch-lbl">core</span>
+        Router (GoRouter) · Theme · Config · DI/App
+      </div>
+    </div>
+  </div>
   <p class="figcap">Figura 1. Capas <code>presentation → domain ← data</code>,
   <code>core</code>, composición en <code>app</code> y flujos de autenticación,
   movimientos, clima y panel.</p>
@@ -544,15 +616,40 @@ $ flutter test --coverage
 All tests passed!            # 81 pruebas
 
 Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
-  <div class="fig">[Insertar captura de flutter test --coverage — capturas/cobertura.png]</div>
-  <p class="figcap">Figura 2. Salida de <code>flutter analyze</code> y
-  <code>flutter test --coverage</code>.</p>
+  <p class="figcap">Figura 2. Salida verbatim de <code>flutter analyze</code> y
+  <code>flutter test --coverage</code> (bloque superior), reproducible con los
+  comandos del README sobre <code>coverage/lcov.info</code>.</p>
 
   <h3>6.3. Integración y pruebas manuales</h3>
-  <p>En modo demo (<code>flutter run</code>), con credenciales
+  <p>En modo demo (<code>flutter run</code> sobre el emulador
+  <code>wallet_pixel</code>, API 35), con credenciales
   <code>021501@unsaac.edu.pe / demo1234</code>, se verificó manualmente: alta,
   edición y baja de movimientos; restauración de sesión y cierre; panel con
-  filtros y gráficas; y la tarjeta de clima con error y reintento.</p>
+  filtros y gráficas; y la tarjeta de clima <strong>en vivo</strong> con datos
+  reales de Open-Meteo. Las siguientes capturas son del dispositivo real.</p>
+
+  <div class="shots">
+    <figure>
+      <img src="capturas/01_login.png" alt="Pantalla de inicio de sesión">
+      <figcaption>Figura 3. Acceso — modo demo con el correo 021501@unsaac.edu.pe.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/02_billetera.png" alt="Pantalla de la billetera">
+      <figcaption>Figura 4. Billetera — saldo, ingresos/egresos y movimientos.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/03_panel.png" alt="Panel con clima e indicadores">
+      <figcaption>Figura 5. Panel — clima en vivo de Cusco (Open-Meteo) e indicadores.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/04_panel_graficas.png" alt="Gráfica circular y de barras">
+      <figcaption>Figura 6. Panel — gasto por categoría (circular) y saldo por mes (barras).</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/05_perfil.png" alt="Pantalla de perfil">
+      <figcaption>Figura 7. Perfil — sesión, fuente de datos, clima y cierre de sesión.</figcaption>
+    </figure>
+  </div>
 
   <h3>6.4. Rendimiento (DevTools)</h3>
   <p>El cálculo del panel es puro y se invoca fuera del <code>build</code>; el
@@ -662,9 +759,11 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   repositorio (trazables a los commits de cada hito).</p>
 
   <h3>Anexo B. Evidencias (galería de capturas)</h3>
-  <p>Capturas de <code>flutter analyze</code>, <code>flutter test --coverage</code>,
-  el panel con gráficas y la tarjeta de clima con reintento: carpeta
-  <code>capturas/</code> (insertar antes de exportar).</p>
+  <p>Las capturas reales del dispositivo (acceso, billetera, panel con gráficas y
+  clima en vivo, y perfil) se muestran en las Figuras 3–7 (§6.3) y se conservan en
+  la carpeta <code>docs/informe/capturas/</code> del repositorio. La salida de
+  <code>flutter analyze</code> y <code>flutter test --coverage</code> consta
+  verbatim en §6.2.</p>
 
   <h3>Anexo C. Declaración de IA y originalidad</h3>
   <p>Declaro que el código entregado es propio y comprendido; utilicé una IA
