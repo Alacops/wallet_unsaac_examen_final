@@ -1,3 +1,4 @@
+import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/features/auth/presentation/blocs/auth_state.dart';
 
 /// Decide si una navegación debe redirigirse según el estado de sesión.
@@ -16,12 +17,20 @@ import 'package:wallet_unsaac/features/auth/presentation/blocs/auth_state.dart';
 /// `AuthLoading` se considera no autenticado a efectos de rutas: mientras se
 /// restaura la sesión no se debe mostrar información privada.
 ///
-/// TODO(hito2): implementar la matriz anterior. La versión base devuelve
-/// `null` y deja pasar cualquier navegación.
 String? authRedirect({
   required AuthState state,
   required String location,
 }) {
-  // TODO(hito2): reemplazar por la lógica de guardián.
-  return null;
+  final bool isAuthenticated = state is AuthAuthenticated;
+  final bool isPublic = AppRoutes.isPublic(location);
+
+  if (isAuthenticated) {
+    // Con sesión, las rutas públicas (login/registro) redirigen al área
+    // privada; las privadas se permiten.
+    return isPublic ? AppRoutes.wallet : null;
+  }
+
+  // Sin sesión (incluye AuthInitial, AuthLoading y AuthFailure): las rutas
+  // privadas redirigen al login; las públicas se permiten.
+  return isPublic ? null : AppRoutes.login;
 }

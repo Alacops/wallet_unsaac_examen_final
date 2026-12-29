@@ -39,13 +39,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// 4. Emitir [AuthAuthenticated] o [AuthUnauthenticated] según el usuario.
   /// 5. Si el stream falla, emitir [AuthFailure] con el mensaje del mapper.
   ///
-  /// TODO(hito2): implementar este flujo. La versión base no restaura la
-  /// sesión: por eso, al reiniciar la app, el usuario vuelve al login.
+  /// Restaura la sesión vigente y se mantiene suscrito a `authStateChanges`.
+  ///
+  /// Se usa `emit.forEach`: el primer evento del stream restaura la sesión
+  /// (usuario o `null`) y cada cambio posterior —incluido un cierre de sesión
+  /// externo— actualiza el estado. Si el stream falla, se emite [AuthFailure]
+  /// con el mensaje del mapper. `emit.forEach` cancela la suscripción cuando el
+  /// bloc se cierra.
   Future<void> _onStarted(
     AuthStarted event,
     Emitter<AuthState> emit,
   ) async {
-    // TODO(hito2): reemplazar por la suscripción real.
+    await _authSubscription?.cancel();
+    emit(const AuthLoading());
+    await emit.forEach<AppUser?>(
+      _repository.authStateChanges(),
+      onData: (user) => user == null
+          ? const AuthUnauthenticated()
+          : AuthAuthenticated(user),
+      onError: (error, _) =>
+          AuthFailure(AuthErrorMapper.messageFor(error)),
+    );
   }
 
   Future<void> _onSignIn(
