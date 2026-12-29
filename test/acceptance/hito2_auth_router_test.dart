@@ -13,7 +13,7 @@ import 'package:wallet_unsaac/features/auth/presentation/blocs/auth_state.dart';
 
 /// Pruebas de aceptación del Hito 2 — Autenticación, sesión y rutas.
 void main() {
-  const user = AppUser(uid: 'uid-1', email: 'demo@unsaac.edu.pe');
+  const user = AppUser(uid: 'uid-1', email: '021501@unsaac.edu.pe');
 
   group('H2 · authRedirect', () {
     test('sin sesión, una ruta privada redirige al login', () {

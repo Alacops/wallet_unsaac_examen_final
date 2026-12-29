@@ -30,7 +30,7 @@ flutter test test/acceptance    # hitos pendientes: falla al inicio
 flutter run                      # modo demo, sin Firebase
 ```
 
-Credenciales del modo demo: `demo@unsaac.edu.pe` / `demo1234`.
+Credenciales del modo demo: `021501@unsaac.edu.pe` / `demo1234`.
 
 ### Modos de ejecución
 

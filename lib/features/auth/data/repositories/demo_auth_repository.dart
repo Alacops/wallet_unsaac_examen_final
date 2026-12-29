@@ -24,7 +24,7 @@ class DemoAuthRepository implements AuthRepository {
   }
 
   /// Credenciales de demostración que se muestran en la pantalla de acceso.
-  static const String demoEmail = 'demo@unsaac.edu.pe';
+  static const String demoEmail = '021501@unsaac.edu.pe';
   static const String demoPassword = 'demo1234';
 
   final Duration latency;

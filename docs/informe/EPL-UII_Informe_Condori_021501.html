@@ -1,0 +1,689 @@
+<title>EPL-UII · Informe · Wallet UNSAAC · Condori 021501</title>
+<style>
+  :root {
+    --paper: #f5efe4;
+    --ink: #211c17;
+    --granate: #7a1420;
+    --granate-soft: #9a2b38;
+    --gold: #b5873a;
+    --muted: #6d6459;
+    --line: #ddd2bf;
+    --card: #ffffff;
+    --code-bg: #f0e8da;
+    --ok: #2f6b43;
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16120d;
+      --ink: #ece3d4;
+      --granate: #e0929b;
+      --granate-soft: #cf7b86;
+      --gold: #d3a862;
+      --muted: #a79c8c;
+      --line: #342b20;
+      --card: #1e1811;
+      --code-bg: #221b13;
+      --ok: #7fc295;
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #f5efe4; --ink: #211c17; --granate: #7a1420; --granate-soft: #9a2b38;
+    --gold: #b5873a; --muted: #6d6459; --line: #ddd2bf; --card: #ffffff;
+    --code-bg: #f0e8da; --ok: #2f6b43;
+  }
+  :root[data-theme="dark"] {
+    --paper: #16120d; --ink: #ece3d4; --granate: #e0929b; --granate-soft: #cf7b86;
+    --gold: #d3a862; --muted: #a79c8c; --line: #342b20; --card: #1e1811;
+    --code-bg: #221b13; --ok: #7fc295;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* Portada */
+  .cover {
+    border-bottom: 3px double var(--granate);
+    padding: 56px 0 28px;
+    margin-bottom: 8px;
+  }
+  .cover .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--granate);
+    margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.08;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .cover .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--granate-soft);
+    margin: 0 0 24px;
+  }
+  .cover dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 18px;
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .cover dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cover dd { margin: 0; font-weight: 600; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 25px;
+    margin: 52px 0 6px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--granate);
+    color: var(--granate);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    margin: 30px 0 4px;
+    color: var(--ink);
+  }
+  h4 {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--granate-soft);
+    margin: 20px 0 4px;
+  }
+  p { margin: 8px 0; }
+  a { color: var(--granate-soft); }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  strong { font-weight: 700; }
+  code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  pre code { background: none; padding: 0; }
+
+  .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+    min-width: 440px;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: color-mix(in srgb, var(--granate) 14%, var(--paper));
+    color: var(--granate);
+    font-weight: 700;
+  }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--muted) 6%, var(--paper)); }
+  .num { font-variant-numeric: tabular-nums; text-align: right; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--ok);
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .pill {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    padding: 1px 7px; border-radius: 999px;
+    background: color-mix(in srgb, var(--granate) 16%, var(--paper));
+    color: var(--granate); border: 1px solid color-mix(in srgb, var(--granate) 35%, var(--paper));
+  }
+
+  .callout {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--granate);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  .callout .lbl {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--granate); display: block; margin-bottom: 4px;
+  }
+  .fig {
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    margin: 12px 0 4px;
+    background: color-mix(in srgb, var(--muted) 4%, var(--paper));
+  }
+  .figcap { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+
+  .toc { font-size: 14px; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: s; }
+  .toc > ol > li { counter-increment: s; margin: 6px 0; }
+  .toc > ol > li > a::before { content: counter(s) ". "; color: var(--granate); font-weight: 700; }
+  .toc a { text-decoration: none; color: var(--ink); }
+  .toc a:hover { color: var(--granate-soft); }
+  .toc .sub2 { padding-left: 20px; font-size: 13px; color: var(--muted); }
+
+  hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+  .lead { font-size: 16.5px; color: var(--ink); }
+  .foot { margin-top: 56px; padding-top: 14px; border-top: 2px solid var(--granate); font-size: 12.5px; color: var(--muted); }
+  @media print { body { background: #fff; } .wrap { max-width: none; } }
+</style>
+
+<div class="wrap">
+
+  <header class="cover">
+    <p class="eyebrow">Universidad Nacional de San Antonio Abad del Cusco · EPIIS</p>
+    <h1>Wallet UNSAAC: del prototipo al producto</h1>
+    <p class="sub">Informe de la Evaluación Práctica de Laboratorio — Unidad II (EPL-UII)</p>
+    <dl>
+      <dt>Estudiante</dt><dd>Condori, Alain</dd>
+      <dt>Código</dt><dd>021501</dd>
+      <dt>Asignatura</dt><dd>Desarrollo de Software II (IF616BIN)</dd>
+      <dt>Unidad</dt><dd>II — Integración con servicios web y APIs, pruebas, optimización y publicación</dd>
+      <dt>Docente</dt><dd>Mtro. Ing. Yover Collantes Valer</dd>
+      <dt>Producto</dt><dd>Release candidate 2.0 · rama <code>release/2.0-rc2</code> · etiqueta <code>v2.0.0-rc2</code></dd>
+      <dt>Aplicación</dt><dd>28/12/2026 · Aula IN304</dd>
+      <dt>Entrega</dt><dd>29/12/2026 (límite 30/12/2026, 23:59)</dd>
+      <dt>Modalidad</dt><dd>Individual</dd>
+    </dl>
+  </header>
+
+  <nav class="toc" aria-label="Índice">
+    <h2 style="margin-top:34px">Índice</h2>
+    <ol>
+      <li><a href="#s1">Datos generales y declaración de uso de IA</a></li>
+      <li><a href="#s2">Resumen ejecutivo y palabras clave</a></li>
+      <li><a href="#s3">Entorno, repositorio y trazabilidad</a></li>
+      <li><a href="#s4">Arquitectura y decisiones de diseño</a></li>
+      <li><a href="#s5">Desarrollo por hitos</a></li>
+      <li><a href="#s6">Verificación integral</a></li>
+      <li><a href="#s7">Seguridad y preparación de release</a></li>
+      <li><a href="#s8">Bitácora de prompts y verificación</a></li>
+      <li><a href="#s9">Reflexión crítica y aprendizaje</a></li>
+      <li><a href="#s10">Conclusiones y recomendaciones</a></li>
+      <li><a href="#ref">Referencias · Anexos A–D</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <h2 id="s1">1. Datos generales y declaración de uso de IA</h2>
+
+  <h3>1.1. Datos generales</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 2. Datos generales del informe y de la entrega.</caption>
+    <tbody>
+      <tr><th>Nombre y apellidos</th><td>Condori, Alain</td></tr>
+      <tr><th>Código de estudiante</th><td>021501</td></tr>
+      <tr><th>Escuela profesional</th><td>Ingeniería Informática y de Sistemas</td></tr>
+      <tr><th>Asignatura</th><td>Desarrollo de Software II (IF616BIN)</td></tr>
+      <tr><th>Unidad / evaluación</th><td>Unidad II — Evaluación Práctica de Laboratorio (EPL-UII)</td></tr>
+      <tr><th>Fecha de aplicación</th><td>lunes 28 de diciembre de 2026 · Aula IN304</td></tr>
+      <tr><th>Fecha de entrega</th><td>29/12/2026 · límite: 30/12/2026, 23:59</td></tr>
+      <tr><th>Docente</th><td>Mtro. Ing. Yover Collantes Valer</td></tr>
+      <tr><th>Repositorio</th><td><em>[URL del repositorio Git del estudiante]</em></td></tr>
+      <tr><th>Rama, etiqueta y commit</th><td><code>release/2.0-rc2</code> · <code>v2.0.0-rc2</code> · <em>[hash commit final]</em></td></tr>
+      <tr><th>Producto entregado</th><td>Release candidate 2.0 + informe (AAB firmado: evidencia local)</td></tr>
+      <tr><th>Modalidad</th><td>Individual</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.2. Declaración de uso de IA</h3>
+  <p>Declaro que utilicé una herramienta de IA generativa en el desarrollo del
+  release candidate 2.0 y en la elaboración de este informe, conforme al método
+  Devin descrito en la guía (Cognition, 2025). La IA actuó como asistente bajo
+  instrucciones específicas con contexto, alcance y criterios de aceptación
+  verificables; cada aporte fue revisado, probado y aceptado por mí. Conservo la
+  responsabilidad del código, las pruebas y las decisiones.</p>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 3. Herramientas de IA utilizadas y alcance.</caption>
+    <thead><tr><th>Herramienta</th><th>Modelo / versión</th><th>Fechas</th><th>Propósito / alcance</th></tr></thead>
+    <tbody>
+      <tr><td>IA generativa (método Devin)</td><td>Asistente de código</td><td>28–29/12/2026</td><td>Exploración (P0), plan (P1), implementación de H1–H5 (P2–P8) y revisión final (P9)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Declaro que: leí, comprendí y verifiqué cada aporte antes de incorporarlo;
+  documenté los prompts y las iteraciones de corrección (P×R) en la bitácora
+  (§8) y en el Anexo A; la IA no sustituyó mi criterio —acepté, rechacé o corregí
+  sus respuestas con base en pruebas y en la especificación— y firmé la
+  declaración de originalidad del Anexo C (Miao &amp; Holmes, 2023).</p>
+
+  <h3>1.3. Verificación de integridad</h3>
+  <ul>
+    <li>Los prompts y respuestas del Anexo A son reales; no se reescribieron para parecer mejores.</li>
+    <li>Las citas y referencias coinciden; no hay fuentes inventadas.</li>
+    <li>No se incluyen tokens, contraseñas, claves, correos ni datos personales reales en el informe ni en el repositorio.</li>
+    <li>El código entregado corresponde al commit etiquetado <code>v2.0.0-rc2</code>.</li>
+    <li>Puedo explicar cualquier fragmento del código y justificar cada decisión en la defensa.</li>
+  </ul>
+
+  <!-- ===================== 2 ===================== -->
+  <h2 id="s2">2. Resumen ejecutivo y palabras clave</h2>
+  <p class="lead">Este trabajo cierra las cinco brechas deliberadas del release
+  candidate 2.0 de Wallet UNSAAC, una aplicación Flutter de finanzas personales,
+  llevándola de prototipo a producto verificable. En el Hito&nbsp;1 se completó el
+  flujo BLoC de movimientos (<code>MovementUpdated</code> y manejo de errores del
+  stream y de las operaciones); en el Hito&nbsp;2, la restauración de sesión, la
+  traducción de errores de autenticación y el guardián de rutas; en el Hito&nbsp;3,
+  el repositorio reactivo de Cloud Firestore aislado por <code>uid</code> y sus
+  reglas de seguridad; en el Hito&nbsp;4, el cliente REST resiliente de Open-Meteo
+  y el cálculo y las gráficas del panel; y en el Hito&nbsp;5, pruebas nuevas,
+  cobertura, permiso de Internet, firma de release condicional, ofuscación y
+  documentación. La verificación es reproducible: <code>flutter analyze</code> sin
+  observaciones, <strong>81 pruebas</strong> en verde (base, aceptación y
+  nuevas de widget) y <strong>72.38&nbsp;% de cobertura de líneas</strong>
+  (objetivo ≥&nbsp;70&nbsp;%). La decisión de diseño que más destaca es tratar el
+  stream de Firestore como única fuente de verdad con reglas que exigen
+  <code>request.auth.uid&nbsp;==&nbsp;uid</code>, lo que garantiza aislamiento por
+  usuario y actualización reactiva sin lógica en la interfaz.</p>
+  <p><strong>Palabras clave:</strong> Flutter; BLoC; Cloud Firestore; API REST;
+  pruebas; método Devin.</p>
+
+  <!-- ===================== 3 ===================== -->
+  <h2 id="s3">3. Entorno, repositorio y trazabilidad</h2>
+
+  <h3>3.1. Versiones y comandos</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 4. Entorno y dependencias principales.</caption>
+    <thead><tr><th>Componente</th><th>Versión</th><th>Cómo se verificó</th></tr></thead>
+    <tbody>
+      <tr><td>Flutter</td><td>3.44.9 (estable)</td><td><code>flutter --version</code></td></tr>
+      <tr><td>Dart</td><td>3.12.2</td><td><code>dart --version</code></td></tr>
+      <tr><td>Android SDK / emulador</td><td>API 35 · AVD de pruebas</td><td><code>flutter doctor -v</code></td></tr>
+      <tr><td>Git</td><td>2.x</td><td><code>git --version</code></td></tr>
+      <tr><td>Sistema operativo</td><td>Windows 11 Pro</td><td>—</td></tr>
+      <tr><td>Paquetes clave</td><td colspan="2">flutter_bloc 9.1.1 · equatable 3.0.0 · go_router 18.1.3 · firebase_core 5.1.0 · firebase_auth 7.0.1 · cloud_firestore 7.1.0 · http 1.6.0 · fl_chart 1.3.0 · bloc_test 10.0.0 · mocktail 1.0.5 · fake_cloud_firestore 4.5.0</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.2. Repositorio, ramas y trazabilidad</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 5. Trazabilidad del repositorio y de la entrega.</caption>
+    <tbody>
+      <tr><th>URL del repositorio</th><td><em>[https://github.com/…]</em></td></tr>
+      <tr><th>Rama de trabajo</th><td><code>release/2.0-rc2</code></td></tr>
+      <tr><th>Commit base (estado inicial)</th><td><em>[hash]</em> · «chore: línea base del release candidate 2.0»</td></tr>
+      <tr><th>Commits por hito</th><td>H1 · H2 · H3 · H4 · H5 (un commit por hito; ver <code>git log --oneline</code>)</td></tr>
+      <tr><th>Etiqueta entregada</th><td><code>v2.0.0-rc2</code></td></tr>
+      <tr><th>AAB / demostración</th><td>AAB firmado como evidencia local (no versionado)</td></tr>
+    </tbody>
+  </table></div>
+  <pre><code>$ git log --oneline --decorate
+feat(dashboard): clima resiliente, calculo del panel y graficas (H4)
+feat(firestore): CRUD reactivo aislado por uid y reglas seguras (H3)
+feat(auth): restaura sesion, traduce errores y protege rutas (H2)
+feat(wallet): implementa MovementUpdated y manejo de errores del bloc (H1)
+feat(release): permiso INTERNET, firma condicional y exclusion de secretos (H5)
+docs: bitacora de prompts, revision de seguridad, checklist y README final (H5)
+chore: linea base del release candidate 2.0</code></pre>
+
+  <h3>3.3. Estructura del proyecto</h3>
+  <p>El código se organiza por funcionalidades con dependencia unidireccional
+  <code>presentation → domain ← data</code>. Los archivos tocados por hito se
+  concentran en sus capas: los blocs en <code>presentation</code>, los cálculos y
+  contratos en <code>domain</code> y los adaptadores (Firestore, HTTP) en
+  <code>data</code>. Se agregaron pruebas en <code>test/widget/</code> y un
+  benchmark en <code>test/base/</code>.</p>
+
+  <h3>3.4. P0 y P1: exploración, plan y riesgos</h3>
+  <p>P0 mapeó el repositorio sin modificarlo: cinco brechas marcadas con
+  <code>TODO(hitoN)</code> y 46 pruebas de aceptación como especificación
+  ejecutable. P1 fijó el orden H1→H5, los archivos de cada hito y el criterio de
+  «terminado» (la prueba de aceptación correspondiente en verde). Riesgo
+  principal detectado: aceptar código sin prueba; se mitigó exigiendo una prueba
+  en verde antes de cada commit.</p>
+
+  <!-- ===================== 4 ===================== -->
+  <h2 id="s4">4. Arquitectura y decisiones de diseño</h2>
+
+  <h3>4.1. Arquitectura implementada</h3>
+  <div class="fig">[Insertar diagrama de arquitectura — docs/arquitectura.png]</div>
+  <p class="figcap">Figura 1. Capas <code>presentation → domain ← data</code>,
+  <code>core</code>, composición en <code>app</code> y flujos de autenticación,
+  movimientos, clima y panel.</p>
+  <p>La interfaz no conoce Firebase ni <code>http</code>: lee repositorios
+  inyectados por constructor que implementan contratos de <code>domain</code>. La
+  lógica de negocio vive en el dominio (<code>WalletSummary</code>,
+  <code>DashboardCalculator</code>) y en los blocs, lo que permite probarla sin
+  widgets. La dependencia unidireccional tiene una consecuencia concreta: el
+  <code>MovementsBloc</code> se prueba con un repositorio falso en memoria sin
+  tocar la red (Google, 2026a; Bloc Library, s. f.).</p>
+
+  <h3>4.2. Registro de decisiones (ADR)</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 8. Registro de decisiones de arquitectura (ADR).</caption>
+    <thead><tr><th>ADR</th><th>Decisión</th><th>Justificación</th><th>Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>ADR-01</td><td>BLoC + Equatable con estados sellados</td><td>Eventos explícitos y estados comparables; pruebas deterministas</td><td><code>bloc_test</code></td></tr>
+      <tr><td>ADR-02</td><td>Repositorios abstractos e inyección por constructor</td><td>Testabilidad y sustitución demo/Firebase</td><td><code>app_dependencies.dart</code></td></tr>
+      <tr><td>ADR-03</td><td>GoRouter + <code>authRedirect</code> pura</td><td>Rutas protegidas centralizadas y testeables</td><td><code>hito2_auth_router_test.dart</code></td></tr>
+      <tr><td>ADR-04</td><td>Firestore como fuente de verdad: <code>snapshots()</code> por uid</td><td>Actualización reactiva y aislamiento por usuario</td><td><code>firestore.rules</code> · <code>hito3_*</code></td></tr>
+      <tr><td>ADR-05</td><td>Clima con timeout, excepciones de dominio y reintento explícito</td><td>Resiliencia y mensajes aptos para el usuario</td><td><code>hito4_weather_test.dart</code></td></tr>
+      <tr><td>ADR-06</td><td>Firma de release condicional + ofuscación R8</td><td>No bloquear el laboratorio sin credenciales; no versionar secretos</td><td><code>build.gradle.kts</code> · <code>.gitignore</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.3. Trazabilidad con la rúbrica</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 9. Correspondencia entre criterios de la rúbrica y el informe.</caption>
+    <thead><tr><th>Criterio</th><th class="num">Peso</th><th>Dónde se evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>C1 · Arquitectura y flujo BLoC</td><td class="num">10</td><td>§4, §5.1, §6.1</td></tr>
+      <tr><td>C2 · Autenticación, sesión y rutas</td><td class="num">10</td><td>§5.2, §6.1</td></tr>
+      <tr><td>C3 · Firestore, CRUD y reglas</td><td class="num">15</td><td>§5.3, §7.1</td></tr>
+      <tr><td>C4 · API REST y resiliencia</td><td class="num">8</td><td>§5.4, §6.1</td></tr>
+      <tr><td>C5 · Panel, cálculo y visualización</td><td class="num">8</td><td>§5.4, §6.1</td></tr>
+      <tr><td>C6 · Pruebas, análisis y cobertura</td><td class="num">12</td><td>§5.5, §6.1, §6.2</td></tr>
+      <tr><td>C7 · Seguridad, rendimiento y release</td><td class="num">8</td><td>§6.4, §7</td></tr>
+      <tr><td>C8 · Método Devin: prompts y verificación</td><td class="num">15</td><td>§5, §8, Anexo A</td></tr>
+      <tr><td>C9 · Informe y trazabilidad</td><td class="num">7</td><td>§3.2, §4.3, §9, Anexos</td></tr>
+      <tr><td>C10 · Defensa individual y apropiación</td><td class="num">7</td><td>Anexo C, Anexo D, §9</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ===================== 5 ===================== -->
+  <h2 id="s5">5. Desarrollo por hitos</h2>
+  <p>Cada hito sigue el ciclo del método Devin: explorar, especificar, delegar,
+  verificar, revisar y documentar (Cognition, 2025). Los prompts completos están
+  en el Anexo A y la bitácora resumida en §8.</p>
+
+  <h3>5.1. Hito 1 — Arquitectura y BLoC (P2) <span class="tag">verificado</span></h3>
+  <p><strong>Objetivo y alcance.</strong> Completar <code>MovementUpdated</code> y
+  el manejo de errores de los cinco handlers de <code>MovementsBloc</code>, sin
+  tocar contratos ni dependencias. Terminado cuando
+  <code>hito1_movements_bloc_test.dart</code> queda en verde.</p>
+  <p><strong>Respuesta de la IA y revisión crítica.</strong> La IA propuso un
+  <code>try/catch</code> por handler con mensajes estables y, en
+  <code>_onStarted</code>, emitir <code>MovementsFailure</code> al fallar el stream
+  comprobando <code>emit.isDone</code>. Se aceptó porque respeta la regla de que
+  en éxito no se emite estado (el stream notifica) y porque permite reintentar la
+  carga con un nuevo <code>MovementsStarted</code>.</p>
+  <pre><code>Future&lt;void&gt; _onUpdated(MovementUpdated event, Emitter&lt;MovementsState&gt; emit) async {
+  try {
+    await _repository.updateMovement(event.movement);
+  } on Exception {
+    if (!emit.isDone) emit(const MovementsFailure(updateFailureMessage));
+  }
+}</code></pre>
+  <p><strong>Verificación.</strong> <code>flutter test .../hito1_movements_bloc_test.dart</code>
+  → 6/6 pruebas. <strong>Decisión y aprendizaje:</strong> centralizar los mensajes
+  como constantes del bloc evita duplicarlos en la UI y en las pruebas.</p>
+
+  <h3>5.2. Hito 2 — Acceso y rutas (P3) <span class="tag">verificado</span></h3>
+  <p><strong>Objetivo.</strong> Restaurar la sesión al arrancar, traducir errores
+  de autenticación y proteger las rutas privadas. <strong>Revisión crítica:</strong>
+  la IA sugirió <code>emit.forEach</code> sobre <code>authStateChanges</code> con
+  <code>onError</code>; se corrigió un error propio (faltaba el import de
+  <code>app_routes.dart</code> en <code>auth_redirect.dart</code>) detectado por el
+  analizador. La matriz del guardián se resolvió como función pura.</p>
+  <pre><code>String? authRedirect({required AuthState state, required String location}) {
+  final isAuthenticated = state is AuthAuthenticated;
+  final isPublic = AppRoutes.isPublic(location);
+  if (isAuthenticated) return isPublic ? AppRoutes.wallet : null;
+  return isPublic ? null : AppRoutes.login;
+}</code></pre>
+  <p><strong>Verificación.</strong> <code>hito2_auth_router_test.dart</code> → 17/17
+  (guardián, mapper y restauración de sesión).</p>
+
+  <h3>5.3. Hito 3 — Firestore y reglas (P4) <span class="tag">verificado</span></h3>
+  <p><strong>Objetivo.</strong> Implementar los cinco métodos de
+  <code>FirestoreWalletRepository</code> (lectura ordenada por fecha, id de
+  documento como fuente de verdad, baja idempotente, vaciado en batch) y reglas
+  que aíslen por <code>uid</code>. <strong>Iteración P×R (R1):</strong> la primera
+  versión anidaba dos <code>match</code>; la prueba exigía la ruta plana, así que
+  se reescribió a un único <code>match /users/{uid}/transactions/{txId}</code>.</p>
+  <pre><code>match /users/{uid}/transactions/{txId} {
+  allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+}</code></pre>
+  <p><strong>Verificación.</strong> <code>hito3_firestore_repository_test.dart</code>
+  (8/8 con <code>FakeFirebaseFirestore</code>, incluido el aislamiento entre
+  usuarios) y <code>hito3_rules_test.dart</code> (2/2).</p>
+
+  <h3>5.4. Hito 4 — REST y panel (P5 y P6) <span class="tag">verificado</span></h3>
+  <p><strong>Objetivo.</strong> Hacer resiliente <code>HttpWeatherRepository</code>
+  (distinguir status≠200, timeout, red, JSON inválido/incompleto y desconocido),
+  reintentar en <code>WeatherBloc</code>, y calcular y graficar el panel.
+  <strong>Revisión crítica:</strong> se aceptó el uso de cláusulas <code>on</code>
+  por tipo de excepción y <code>WeatherHttpException(statusCode)</code>; el cálculo
+  del panel es puro, con categorías ordenadas de mayor a menor (desempate
+  alfabético) y serie mensual ascendente.</p>
+  <pre><code>} on TimeoutException {
+  throw const WeatherTimeoutException();
+} on http.ClientException {
+  throw const WeatherNetworkException();
+}</code></pre>
+  <p><strong>Verificación.</strong> <code>hito4_weather_test.dart</code> (7/7) y
+  <code>hito4_dashboard_test.dart</code> (11/11: cálculo + gráficas PieChart/BarChart).</p>
+
+  <h3>5.5. Hito 5 — Pruebas, seguridad y release (P7 y P8) <span class="tag">verificado</span></h3>
+  <p><strong>Objetivo.</strong> Elevar la cobertura por encima del 70&nbsp;%,
+  declarar el permiso de Internet, configurar la firma de release condicional y la
+  ofuscación, excluir secretos y completar la documentación.
+  <strong>Iteración P×R (R2):</strong> la cobertura inicial quedó en 68.18&nbsp;%;
+  se añadieron pruebas de widget (formulario, billetera y perfil) y un benchmark,
+  superando el umbral.</p>
+  <p><strong>Verificación.</strong> <code>tool/verificar_entrega.sh --skip-tests</code>
+  sin fallos; cobertura final 72.38&nbsp;% (§6.2).</p>
+
+  <!-- ===================== 6 ===================== -->
+  <h2 id="s6">6. Verificación integral</h2>
+
+  <h3>6.1. Matriz de pruebas</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 14. Suites de prueba y cobertura funcional.</caption>
+    <thead><tr><th>Suite</th><th class="num">Pruebas</th><th>Qué verifica</th></tr></thead>
+    <tbody>
+      <tr><td><code>test/base/</code></td><td class="num">30+</td><td>Entidades, blocs base, utilidades, benchmark del panel</td></tr>
+      <tr><td><code>test/acceptance/</code> (H1–H4)</td><td class="num">46</td><td>Comportamiento mínimo observable de cada hito</td></tr>
+      <tr><td><code>test/widget/</code> (nuevas)</td><td class="num">9</td><td>Formulario, billetera y perfil (UI y navegación)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.2. Resultados de analyze, test y cobertura</h3>
+  <pre><code>$ flutter analyze
+No issues found!
+
+$ flutter test --coverage
+All tests passed!            # 81 pruebas
+
+Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
+  <div class="fig">[Insertar captura de flutter test --coverage — capturas/cobertura.png]</div>
+  <p class="figcap">Figura 2. Salida de <code>flutter analyze</code> y
+  <code>flutter test --coverage</code>.</p>
+
+  <h3>6.3. Integración y pruebas manuales</h3>
+  <p>En modo demo (<code>flutter run</code>), con credenciales
+  <code>021501@unsaac.edu.pe / demo1234</code>, se verificó manualmente: alta,
+  edición y baja de movimientos; restauración de sesión y cierre; panel con
+  filtros y gráficas; y la tarjeta de clima con error y reintento.</p>
+
+  <h3>6.4. Rendimiento (DevTools)</h3>
+  <p>El cálculo del panel es puro y se invoca fuera del <code>build</code>; el
+  benchmark de 1000 movimientos termina muy por debajo de 200&nbsp;ms. Se usan
+  <code>const</code> en subwidgets y <code>ListView</code> perezoso. Detalle en
+  <code>docs/rendimiento.md</code>.</p>
+
+  <h3>6.5. Seguridad: resumen de controles</h3>
+  <p>Reglas por <code>uid</code>, ausencia de secretos versionados, permiso mínimo
+  (<code>INTERNET</code>), errores sin filtrar detalles internos y firma de release
+  condicional. Detalle en <code>docs/seguridad.md</code> y §7.</p>
+
+  <h3>6.6. Revisión final P9</h3>
+  <p>Se revisó el <code>git diff</code> de cada hito: sin cambios fuera de alcance,
+  sin <code>print</code>, sin supresión de pruebas, sin dependencias nuevas y sin
+  secretos. <code>flutter analyze</code> limpio.</p>
+
+  <!-- ===================== 7 ===================== -->
+  <h2 id="s7">7. Seguridad y preparación de release</h2>
+  <h3>7.1. Reglas de Firestore</h3>
+  <p>Mínimo privilegio: solo el dueño autenticado lee y escribe su subcolección
+  <code>users/{uid}/transactions</code>. Sin comodín global ni <code>if true</code>
+  (verificado por prueba y por el script de entrega).</p>
+  <h3>7.2. Secretos y configuración</h3>
+  <p>No se versionan <code>google-services.json</code>, <code>key.properties</code>
+  ni <code>*.jks</code>. <code>firebase_options.dart</code> contiene solo claves
+  públicas de identificación; la autorización vive en las reglas y en Auth.</p>
+  <h3>7.3. Manifest, firma y AAB</h3>
+  <p>Permiso <code>INTERNET</code> en el manifiesto principal; <code>signingConfigs.release</code>
+  condicional a <code>key.properties</code>; <code>minify</code> y ofuscación R8. El
+  AAB firmado se documenta como evidencia local; no se publica en Google Play.</p>
+  <h3>7.4. Seguridad de datos y privacidad</h3>
+  <p>Solo se procesan correo, <code>uid</code> y movimientos propios del usuario;
+  no se usan datos personales reales de terceros.</p>
+  <h3>7.5. Checklist de release</h3>
+  <p>Completa en <code>docs/checklist_publicacion.md</code>; los ítems de tienda
+  quedan fuera del alcance académico.</p>
+
+  <!-- ===================== 8 ===================== -->
+  <h2 id="s8">8. Bitácora de prompts y verificación</h2>
+  <p>Resumen; el detalle con las iteraciones P×R está en
+  <code>docs/bitacora_prompts.md</code> y en el Anexo A.</p>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 15. Bitácora resumida de prompts.</caption>
+    <thead><tr><th>ID</th><th>Hito</th><th>Prompt (resumen)</th><th>Decisión</th><th>Verificación</th></tr></thead>
+    <tbody>
+      <tr><td>P0</td><td>Exploración</td><td>Mapear repo, TODOs y riesgos sin tocar código</td><td>Aceptado</td><td>Contraste con README/ARQUITECTURA</td></tr>
+      <tr><td>P1</td><td>Plan</td><td>Orden de hitos y criterio de «terminado»</td><td>Aceptado</td><td>Prueba por hito</td></tr>
+      <tr><td>P2</td><td>H1</td><td><code>MovementUpdated</code> + errores del bloc</td><td>Aceptado</td><td>hito1 (6/6)</td></tr>
+      <tr><td>P3</td><td>H2</td><td>Sesión, mapper y guardián</td><td>Corregido (import)</td><td>hito2 (17/17)</td></tr>
+      <tr><td>P4</td><td>H3</td><td>CRUD Firestore + reglas</td><td>Corregido (R1)</td><td>hito3 (10/10)</td></tr>
+      <tr><td>P5</td><td>H4</td><td>Cliente REST resiliente + reintento</td><td>Aceptado</td><td>hito4_weather (7/7)</td></tr>
+      <tr><td>P6</td><td>H4</td><td>Cálculo del panel y gráficas</td><td>Aceptado</td><td>hito4_dashboard (11/11)</td></tr>
+      <tr><td>P7</td><td>H5</td><td>Pruebas nuevas + cobertura</td><td>Aceptado (R2)</td><td>cobertura 72.38 %</td></tr>
+      <tr><td>P8</td><td>H5</td><td>Manifest, firma, secretos</td><td>Aceptado</td><td>verificar_entrega.sh</td></tr>
+      <tr><td>P9</td><td>Cierre</td><td>Revisión del diff completo</td><td>Aceptado</td><td>analyze limpio</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ===================== 9 ===================== -->
+  <h2 id="s9">9. Reflexión crítica y aprendizaje</h2>
+  <h3>9.1. Qué hizo bien y qué hizo mal la IA</h3>
+  <p>La IA fue eficaz traduciendo criterios verificables en código idiomático
+  (manejo de errores por tipo, <code>emit.forEach</code>, cálculo puro). Falló en
+  dos puntos que exigieron corrección humana: omitió un <code>import</code> en el
+  guardián de rutas y anidó las reglas de Firestore de una forma que no cumplía la
+  prueba de ruta plana.</p>
+  <h3>9.2. Errores detectados y correcciones</h3>
+  <p>R1 (reglas anidadas → ruta plana) y R2 (cobertura 68.18&nbsp;% → pruebas de
+  widget). En ambos casos se entregó a la IA el síntoma, la salida esperada y la
+  actual, no un «inténtalo de nuevo», y se agregó una prueba de regresión.</p>
+  <h3>9.3. Lecciones aprendidas y ética</h3>
+  <p>La prueba es el contrato: un prompt con criterio de aceptación verificable
+  produce resultados defendibles. La IA es un asistente; la responsabilidad del
+  código y su verificación es humana (Miao &amp; Holmes, 2023). No se compartieron
+  secretos ni datos personales en ningún prompt.</p>
+
+  <!-- ===================== 10 ===================== -->
+  <h2 id="s10">10. Conclusiones y recomendaciones</h2>
+  <h3>10.1. Conclusiones</h3>
+  <ul>
+    <li>Los cinco hitos están completos y verificados; la app pasa de prototipo a release candidate 2.0.</li>
+    <li>La suite completa (<strong>81 pruebas</strong>) está en verde con cobertura <strong>72.38&nbsp;%</strong> y <code>analyze</code> limpio.</li>
+    <li>El método Devin, con criterios verificables y revisión humana, permitió trazar cada cambio a un prompt y a una prueba.</li>
+  </ul>
+  <h3>10.2. Limitaciones y recomendaciones</h3>
+  <ul>
+    <li>Firebase real y el AAB firmado se documentan como evidencia local; se recomienda validar las reglas con el emulador y dos cuentas.</li>
+    <li>Se recomienda integración continua (CI) que ejecute <code>analyze</code>, pruebas y cobertura en cada push.</li>
+    <li>Como mejora futura: flavors (demo/producción) y publicación controlada en pista interna.</li>
+  </ul>
+
+  <!-- ===================== Referencias ===================== -->
+  <h2 id="ref">Referencias y anexos</h2>
+  <h3>Referencias (APA 7)</h3>
+  <p style="padding-left:24px; text-indent:-24px; font-size:14px">
+    Bloc Library. (s. f.). <em>Bloc state management library</em>. https://bloclibrary.dev<br>
+    Cognition. (2025). <em>Devin documentation: Coding agents 101</em>. https://devin.ai<br>
+    Google. (2026a). <em>Flutter architecture recommendations</em>. https://docs.flutter.dev<br>
+    Miao, F., &amp; Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO.<br>
+    Open-Meteo. (s. f.). <em>Free weather API documentation</em>. https://open-meteo.com/en/docs
+  </p>
+
+  <h3>Anexo A. Prompts completos y respuestas clave</h3>
+  <p>Los prompts P0–P9 y las iteraciones P×R, con su síntesis de respuesta,
+  decisión y verificación, están en <code>docs/bitacora_prompts.md</code> del
+  repositorio (trazables a los commits de cada hito).</p>
+
+  <h3>Anexo B. Evidencias (galería de capturas)</h3>
+  <p>Capturas de <code>flutter analyze</code>, <code>flutter test --coverage</code>,
+  el panel con gráficas y la tarjeta de clima con reintento: carpeta
+  <code>capturas/</code> (insertar antes de exportar).</p>
+
+  <h3>Anexo C. Declaración de IA y originalidad</h3>
+  <p>Declaro que el código entregado es propio y comprendido; utilicé una IA
+  generativa como asistente bajo el método Devin, verifiqué cada aporte con
+  pruebas y asumo la responsabilidad del trabajo. No incluí secretos ni datos
+  personales reales.</p>
+  <p style="margin-top:22px">Firma: __________________________ · Condori, Alain · 021501 · 29/12/2026</p>
+
+  <h3>Anexo D. Lista de cotejo y preparación de la defensa</h3>
+  <ul>
+    <li>☑ <code>flutter analyze</code> sin observaciones.</li>
+    <li>☑ Suite completa en verde; cobertura ≥ 70 %.</li>
+    <li>☑ Sin secretos ni credenciales en el repositorio.</li>
+    <li>☐ Etiqueta <code>v2.0.0-rc2</code> publicada en el remoto.</li>
+    <li>☐ Capturas insertadas y corchetes reemplazados antes de exportar a PDF.</li>
+    <li>Guion de defensa (5 min): arquitectura por capas → un fragmento (reglas por uid o manejo de errores REST) → una corrección hecha a la IA (R1/R2).</li>
+  </ul>
+
+  <p class="foot">Wallet UNSAAC · Desarrollo de Software II (IF616BIN) · EPIIS — UNSAAC · Semestre 2026-II.
+  Documento generado como borrador verificable; reemplace los campos entre corchetes e inserte las capturas antes de exportar a PDF/DOCX.</p>
+
+</div>
