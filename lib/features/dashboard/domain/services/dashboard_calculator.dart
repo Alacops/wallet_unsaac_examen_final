@@ -21,26 +21,97 @@ abstract final class DashboardCalculator {
   ///   `DashboardData.empty()`;
   /// - si `from` es posterior a `to`, devolver vacío.
   ///
-  /// TODO(hito4): implementar filtros, agrupación por categoría y serie
-  /// mensual. La versión base solo calcula los totales sin filtrar y deja las
-  /// listas vacías, por lo que las gráficas no tienen datos.
   static DashboardData calculate(
     List<Movement> movements, {
     DashboardFilter filter = const DashboardFilter(),
   }) {
-    final income = movements
+    // Un rango invertido (from posterior a to) no selecciona nada.
+    final from = filter.from;
+    final to = filter.to;
+    if (from != null && to != null && _dayOf(from).isAfter(_dayOf(to))) {
+      return const DashboardData.empty();
+    }
+
+    final filtered = movements
+        .where((movement) => _matches(movement, filter))
+        .toList();
+    if (filtered.isEmpty) return const DashboardData.empty();
+
+    final income = filtered
         .where((movement) => movement.isIncome)
         .fold<double>(0, (total, movement) => total + movement.amount);
-    final expenses = movements
+    final expenses = filtered
         .where((movement) => !movement.isIncome)
         .fold<double>(0, (total, movement) => total + movement.amount);
+
     return DashboardData(
       income: income,
       expenses: expenses,
       balance: income - expenses,
-      count: movements.length,
-      expensesByCategory: const <CategoryTotal>[],
-      monthlyBalance: const <MonthlyBalance>[],
+      count: filtered.length,
+      expensesByCategory: _expensesByCategory(filtered),
+      monthlyBalance: _monthlyBalance(filtered),
     );
   }
+
+  /// Verdadero si el movimiento cumple el filtro de tipo y de rango por día.
+  static bool _matches(Movement movement, DashboardFilter filter) {
+    if (filter.type != null && movement.type != filter.type) return false;
+    final day = _dayOf(movement.date);
+    if (filter.from != null && day.isBefore(_dayOf(filter.from!))) return false;
+    if (filter.to != null && day.isAfter(_dayOf(filter.to!))) return false;
+    return true;
+  }
+
+  /// Gastos agrupados por categoría, de mayor a menor monto; desempate por
+  /// nombre ascendente.
+  static List<CategoryTotal> _expensesByCategory(List<Movement> movements) {
+    final totals = <String, double>{};
+    for (final movement in movements.where((m) => !m.isIncome)) {
+      totals.update(
+        movement.category,
+        (value) => value + movement.amount,
+        ifAbsent: () => movement.amount,
+      );
+    }
+    final result = totals.entries
+        .map((entry) => CategoryTotal(category: entry.key, amount: entry.value))
+        .toList();
+    result.sort((a, b) {
+      final byAmount = b.amount.compareTo(a.amount);
+      return byAmount != 0 ? byAmount : a.category.compareTo(b.category);
+    });
+    return result;
+  }
+
+  /// Saldo neto (`signedAmount`) agrupado por año-mes, ascendente.
+  static List<MonthlyBalance> _monthlyBalance(List<Movement> movements) {
+    final totals = <int, double>{}; // clave: año * 100 + mes
+    for (final movement in movements) {
+      final key = movement.date.year * 100 + movement.date.month;
+      totals.update(
+        key,
+        (value) => value + movement.signedAmount,
+        ifAbsent: () => movement.signedAmount,
+      );
+    }
+    final result = totals.entries
+        .map(
+          (entry) => MonthlyBalance(
+            year: entry.key ~/ 100,
+            month: entry.key % 100,
+            balance: entry.value,
+          ),
+        )
+        .toList();
+    result.sort((a, b) {
+      final byYear = a.year.compareTo(b.year);
+      return byYear != 0 ? byYear : a.month.compareTo(b.month);
+    });
+    return result;
+  }
+
+  /// Normaliza una fecha a su día (sin hora) para comparar rangos inclusivos.
+  static DateTime _dayOf(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 }

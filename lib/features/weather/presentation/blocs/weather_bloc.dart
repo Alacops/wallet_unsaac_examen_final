@@ -20,15 +20,12 @@ class WeatherBloc extends Bloc<WeatherEvent, WeatherState> {
     Emitter<WeatherState> emit,
   ) => _fetch(emit);
 
-  /// TODO(hito4): reintentar la lectura. Debe comportarse igual que
-  /// `WeatherLoadRequested`: emitir [WeatherLoading], volver a consultar el
-  /// repositorio y emitir [WeatherReady] o [WeatherFailure].
+  /// Reintenta la lectura. Se comporta igual que [WeatherLoadRequested]:
+  /// emite [WeatherLoading], vuelve a consultar y emite éxito o fallo.
   Future<void> _onRetry(
     WeatherRetryRequested event,
     Emitter<WeatherState> emit,
-  ) async {
-    // TODO(hito4): reemplazar este cuerpo vacío por `_fetch(emit)`.
-  }
+  ) => _fetch(emit);
 
   Future<void> _fetch(Emitter<WeatherState> emit) async {
     emit(const WeatherLoading());
