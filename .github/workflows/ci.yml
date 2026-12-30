@@ -1,0 +1,44 @@
+name: CI
+
+# Integración continua del release candidate 2.0 (Reto 2).
+# Ejecuta análisis estático y la suite de pruebas host en cada push y PR.
+# Las pruebas de integración (integration_test/) requieren un emulador y se
+# corren en local; aquí se valida analyze + flutter test.
+
+on:
+  push:
+    branches: ["release/**", "main"]
+  pull_request:
+    branches: ["release/**", "main"]
+
+jobs:
+  analyze-test:
+    name: Analyze y test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+          cache: true
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      - name: Análisis estático
+        run: flutter analyze
+
+      - name: Pruebas con cobertura
+        run: flutter test --coverage
+
+      - name: Publicar cobertura como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          if-no-files-found: ignore
