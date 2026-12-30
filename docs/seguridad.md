@@ -3,7 +3,7 @@
 > Revisión académica del release candidate 2.0. Cada afirmación se respalda con
 > una regla, un comando o una prueba. No contiene secretos reales.
 >
-> Responsable: Condori, Alain (021501) · Fecha: 29/12/2026.
+> Responsable: Condori Contreras, Alain Armando (021501) · Fecha: 29/12/2026.
 
 ## 1. Alcance y modelo de amenazas
 
@@ -103,4 +103,4 @@ clave privada PEM y campos de cuenta de servicio) sobre `lib/`, `android/`,
 - **Limitaciones aceptadas:** la verificación con el emulador de Firebase y la
   generación del AAB firmado se documentan como evidencia; no se versiona ningún
   secreto ni se publica en Google Play.
-- **Responsable de la revisión:** Condori, Alain (021501).
+- **Responsable de la revisión:** Condori Contreras, Alain Armando (021501).

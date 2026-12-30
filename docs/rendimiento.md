@@ -1,7 +1,7 @@
 # Informe breve de rendimiento — Wallet UNSAAC RC 2
 
 > Evidencia de rendimiento y cobertura del release candidate 2.0.
-> Estudiante: Condori, Alain (021501) · Fecha: 29/12/2026.
+> Estudiante: Condori Contreras, Alain Armando (021501) · Fecha: 29/12/2026.
 
 ## 1. Entorno de medición
 

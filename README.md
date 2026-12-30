@@ -9,13 +9,18 @@ Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
 - **Plataforma:** Android (`pe.edu.unsaac.wallet_unsaac`).
 - **Entorno verificado:** Flutter 3.44.9 · Dart 3.12.2.
 - **Estado final (EPL-UII):** los cinco hitos están completos. `flutter analyze`
-  está limpio y **toda** la suite pasa (base + aceptación + pruebas nuevas de
-  widget y benchmark), con cobertura de líneas ≥ 70 %.
+  está limpio y **toda** la suite pasa (base + aceptación + widget del perfil),
+  con cobertura de líneas **72.38 %** (≥ 70 %), más 2 pruebas de integración.
+- **Repositorio:** https://github.com/Alacops/wallet_unsaac_examen_final ·
+  rama `release/2.0-rc2` · etiqueta `v2.0.0-rc2`.
+- **Integridad:** autor único **Alain Condori**; todos los commits firmados con
+  GPG y verificados en GitHub. Integración continua (GitHub Actions) en verde.
 
 > **Entrega de la EPL-UII.** Este repositorio contiene el release candidate 2.0
-> ya resuelto por **Condori, Alain (021501)** aplicando el método Devin con una
-> IA generativa. La trazabilidad prompt → cambio → prueba está en
-> `docs/bitacora_prompts.md` y en el historial de commits (un commit por hito).
+> ya resuelto por **Condori Contreras, Alain Armando (021501)** aplicando el
+> método Devin con una IA generativa. La trazabilidad prompt → cambio → prueba
+> está en `docs/bitacora_prompts.md` y en el historial de commits (un commit por
+> hito).
 
 ## Inicio rápido
 
@@ -120,11 +125,19 @@ Decisiones relevantes:
 > La guía de la EPL-UII asigna un prompt efectivo (P0–P9) a cada hito. No
 > empieces a programar sin leer el contexto y los criterios de aceptación.
 
-### Estado esperado de las pruebas
+### Estado de las pruebas
 
 ```text
-test/base/       30 pruebas   ✓ pasan desde el inicio
-test/acceptance/ 46 pruebas   ✗ 41 fallan al inicio · 5 pasan (línea base parcial)
+Línea base (repositorio inicial):
+  test/base/       30 pruebas   ✓ pasan desde el inicio
+  test/acceptance/ 46 pruebas   ✗ 41 fallan al inicio · 5 pasan (línea base parcial)
+
+Estado final (release candidate 2.0):
+  test/base/       32 pruebas   ✓
+  test/acceptance/ 46 pruebas   ✓
+  test/widget/      3 pruebas   ✓   (perfil)
+  integration_test/ 2 pruebas   ✓   (en dispositivo)
+  → flutter test: 81 en verde · cobertura 72.38 %
 ```
 
 Al terminar, `flutter test` debe ejecutar **toda** la suite sin fallos. Las

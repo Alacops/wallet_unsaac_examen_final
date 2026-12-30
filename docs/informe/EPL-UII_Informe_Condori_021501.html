@@ -367,7 +367,7 @@
       <tr><th>Fecha de entrega</th><td>30/12/2026 (límite: 30/12/2026, 23:59)</td></tr>
       <tr><th>Docente</th><td>Mtro. Ing. Yover Collantes Valer</td></tr>
       <tr><th>Repositorio</th><td>https://github.com/Alacops/wallet_unsaac_examen_final</td></tr>
-      <tr><th>Rama, etiqueta y commits</th><td><code>release/2.0-rc2</code> · <code>v2.0.0-rc2</code> · 12 commits firmados con GPG (autor único)</td></tr>
+      <tr><th>Rama, etiqueta y commits</th><td><code>release/2.0-rc2</code> · <code>v2.0.0-rc2</code> · todos los commits firmados con GPG (autor único)</td></tr>
       <tr><th>Producto entregado</th><td>Release candidate 2.0 + informe (AAB firmado: evidencia local)</td></tr>
       <tr><th>Modalidad</th><td>Individual</td></tr>
     </tbody>
@@ -456,8 +456,10 @@
   </table></div>
   <p>Cada commit se firmó con GPG; la columna <code>%G?</code> = <code>G</code>
   confirma la firma válida de un autor único, requisito de integridad de la
-  entrega:</p>
+  entrega (extracto del historial firmado):</p>
   <pre><code>$ git log --pretty='%h %G? %s'
+b8d33ae G ci: integracion continua (analyze + test con cobertura) y licencia MIT
+cfe21d0 G docs(informe): adopta la plantilla institucional UNSAAC/EPIIS
 778dac1 G test(integracion): flujo login -> billetera -> alta de movimiento en emulador
 9dfb74f G docs(informe): capturas reales del emulador, diagrama de capas y PDF
 d10c97e G test(release): prueba de perfil, benchmark y cobertura 72.38% (H5)
@@ -793,13 +795,14 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   <h3>10.1. Conclusiones</h3>
   <ul>
     <li>Los cinco hitos están completos y verificados; la app pasa de prototipo a release candidate 2.0.</li>
-    <li>La suite completa (<strong>81 pruebas</strong>) está en verde con cobertura <strong>72.38&nbsp;%</strong> y <code>analyze</code> limpio.</li>
+    <li>La suite (<strong>81 pruebas host + 2 de integración</strong>) está en verde con cobertura <strong>72.38&nbsp;%</strong> y <code>analyze</code> limpio.</li>
+    <li>La entrega es íntegra: autor único con todos los commits firmados con GPG y <strong>verificados</strong> en GitHub, y la integración continua ejecuta <code>analyze</code> y <code>test</code> en cada push.</li>
     <li>El método Devin, con criterios verificables y revisión humana, permitió trazar cada cambio a un prompt y a una prueba.</li>
   </ul>
   <h3>10.2. Limitaciones y recomendaciones</h3>
   <ul>
     <li>Firebase real y el AAB firmado se documentan como evidencia local; se recomienda validar las reglas con el emulador y dos cuentas.</li>
-    <li>Se recomienda integración continua (CI) que ejecute <code>analyze</code>, pruebas y cobertura en cada push.</li>
+    <li>La integración continua (GitHub Actions) ya ejecuta <code>analyze</code> y <code>test --coverage</code> en cada push; una mejora sería agregar las pruebas de integración sobre un emulador en el runner.</li>
     <li>Como mejora futura: flavors (demo/producción) y publicación controlada en pista interna.</li>
   </ul>
 
@@ -838,9 +841,10 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
     <li>☑ <code>flutter analyze</code> sin observaciones.</li>
     <li>☑ Suite completa en verde; cobertura ≥ 70 % (81 pruebas host + 2 de integración).</li>
     <li>☑ Sin secretos ni credenciales en el repositorio.</li>
-    <li>☑ Etiqueta <code>v2.0.0-rc2</code> firmada y publicada en el remoto (GitHub).</li>
+    <li>☑ Etiqueta <code>v2.0.0-rc2</code> firmada y publicada en el remoto (GitHub Release).</li>
     <li>☑ Capturas reales del dispositivo insertadas (Figuras 3–7).</li>
-    <li>☑ Historia con autor único y 11 commits firmados con GPG.</li>
+    <li>☑ Historia con autor único; todos los commits firmados con GPG y verificados en GitHub.</li>
+    <li>☑ Integración continua (GitHub Actions) en verde: <code>analyze</code> + <code>test --coverage</code>.</li>
     <li>Guion de defensa (5 min): arquitectura por capas → un fragmento (reglas por uid o manejo de errores REST) → una corrección hecha a la IA (R1/R2).</li>
   </ul>
 

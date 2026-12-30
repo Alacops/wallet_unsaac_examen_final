@@ -4,7 +4,7 @@
 > pista de prueba interna o un AAB firmado; no hay publicación pública en Google
 > Play ni credenciales en el repositorio.
 >
-> Estudiante: Condori, Alain (021501) · Fecha: 29/12/2026.
+> Estudiante: Condori Contreras, Alain Armando (021501) · Fecha: 29/12/2026.
 
 ## 1. Versión y configuración
 
