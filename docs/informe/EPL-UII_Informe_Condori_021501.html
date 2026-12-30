@@ -589,8 +589,10 @@ chore: linea base del release candidate 2.0</code></pre>
   declarar el permiso de Internet, configurar la firma de release condicional y la
   ofuscación, excluir secretos y completar la documentación.
   <strong>Iteración P×R (R2):</strong> la cobertura inicial quedó en 68.18&nbsp;%;
-  se añadieron pruebas de widget (formulario, billetera y perfil) y un benchmark,
-  superando el umbral.</p>
+  se añadió la prueba de widget del perfil y un benchmark, superando el umbral.
+  Los flujos de billetera y formulario, que bloqueaban el event loop bajo
+  <code>FakeAsync</code>, se cubren con pruebas de integración de extremo a
+  extremo sobre el emulador (<code>integration_test/wallet_flow_test.dart</code>).</p>
   <p><strong>Verificación.</strong> <code>tool/verificar_entrega.sh --skip-tests</code>
   sin fallos; cobertura final 72.38&nbsp;% (§6.2).</p>
 
@@ -602,11 +604,14 @@ chore: linea base del release candidate 2.0</code></pre>
     <caption>Tabla 14. Suites de prueba y cobertura funcional.</caption>
     <thead><tr><th>Suite</th><th class="num">Pruebas</th><th>Qué verifica</th></tr></thead>
     <tbody>
-      <tr><td><code>test/base/</code></td><td class="num">30+</td><td>Entidades, blocs base, utilidades, benchmark del panel</td></tr>
+      <tr><td><code>test/base/</code></td><td class="num">32</td><td>Entidades, blocs base, utilidades, benchmark del panel</td></tr>
       <tr><td><code>test/acceptance/</code> (H1–H4)</td><td class="num">46</td><td>Comportamiento mínimo observable de cada hito</td></tr>
-      <tr><td><code>test/widget/</code> (nuevas)</td><td class="num">9</td><td>Formulario, billetera y perfil (UI y navegación)</td></tr>
+      <tr><td><code>test/widget/</code></td><td class="num">3</td><td>Perfil: sesión, tema y cierre de sesión (UI y navegación)</td></tr>
+      <tr><td><code>integration_test/</code> (en dispositivo)</td><td class="num">2</td><td>Flujo real login → billetera → alta de movimiento</td></tr>
     </tbody>
   </table></div>
+  <p class="figcap">81 pruebas unitarias y de widget (host) + 2 de integración
+  sobre el emulador.</p>
 
   <h3>6.2. Resultados de analyze, test y cobertura</h3>
   <pre><code>$ flutter analyze
@@ -621,8 +626,13 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   comandos del README sobre <code>coverage/lcov.info</code>.</p>
 
   <h3>6.3. Integración y pruebas manuales</h3>
-  <p>En modo demo (<code>flutter run</code> sobre el emulador
-  <code>wallet_pixel</code>, API 35), con credenciales
+  <p>Las pruebas de integración automatizadas
+  (<code>integration_test/wallet_flow_test.dart</code>) ejercitan sobre el
+  emulador el flujo real de login → billetera → alta de movimiento con
+  dependencias demo; se ejecutan con
+  <code>flutter test integration_test/wallet_flow_test.dart -d emulator-5554</code>
+  (<code>All tests passed!</code>). Además, en modo demo (<code>flutter run</code>
+  sobre el emulador <code>wallet_pixel</code>, API 35), con credenciales
   <code>021501@unsaac.edu.pe / demo1234</code>, se verificó manualmente: alta,
   edición y baja de movimientos; restauración de sesión y cierre; panel con
   filtros y gráficas; y la tarjeta de clima <strong>en vivo</strong> con datos

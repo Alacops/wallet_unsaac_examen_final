@@ -132,6 +132,17 @@ pruebas de aceptación no son un adorno: definen el comportamiento mínimo
 observable. Si una prueba no cubre un caso que consideras importante, agrega
 la tuya en `test/base/` o en un archivo nuevo y documéntala en el informe.
 
+### Pruebas de integración (en dispositivo)
+
+```bash
+flutter test integration_test/wallet_flow_test.dart -d emulator-5554
+```
+
+`integration_test/wallet_flow_test.dart` corre la app completa en modo demo
+sobre el emulador y valida el flujo real **login → billetera → alta de
+movimiento**. Cubre los flujos de billetera y formulario, que bajo la zona
+`FakeAsync` de `testWidgets` bloqueaban el event loop.
+
 ## Verificación de la entrega
 
 ```bash
