@@ -59,11 +59,8 @@
   /* Portada institucional (estilo plantilla UNSAAC/EPIIS) */
   .cover {
     text-align: center;
-    padding: 40px 0 24px;
+    padding: 48px 0 24px;
     margin-bottom: 8px;
-    min-height: 92vh;
-    display: flex;
-    flex-direction: column;
   }
   .cover .inst {
     font-weight: 700;
@@ -106,8 +103,8 @@
     font-size: 13px; color: var(--granate); margin-bottom: 2px;
   }
   .cover .block .val { font-size: 14.5px; color: var(--ink); }
-  .cover .place { margin-top: auto; padding-top: 30px; font-weight: 700; color: var(--ink); }
-  @media print { .cover { page-break-after: always; min-height: 96vh; } }
+  .cover .place { margin-top: 90px; font-weight: 700; color: var(--ink); }
+  @media print { .cover { page-break-after: always; } }
 
   h2 {
     font-family: var(--serif);
@@ -250,15 +247,16 @@
     justify-items: center;
   }
   .shots figure { margin: 0; text-align: center; }
+  .shots figure { page-break-inside: avoid; }
   .shots img {
-    max-height: 600px;
+    max-height: 430px;
     width: auto;
     max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;
-    border: 6px solid #2b2420;
-    border-radius: 22px;
+    border: 5px solid #2b2420;
+    border-radius: 20px;
     background: #2b2420;
     box-shadow: 0 2px 10px rgba(0,0,0,.18);
   }
@@ -269,7 +267,7 @@
     text-align: center;
     max-width: 320px;
   }
-  @media print { .shots img { max-height: 540px; } .shots { page-break-inside: avoid; } }
+  @media print { .shots img { max-height: 330px; } }
   @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
 
   .arch { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 6px; }
@@ -304,7 +302,7 @@
 
   hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
   .lead { font-size: 16.5px; color: var(--ink); }
-  .foot { margin-top: 56px; padding-top: 14px; border-top: 2px solid var(--granate); font-size: 12.5px; color: var(--muted); }
+  .foot { margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--granate); font-size: 12.5px; color: var(--muted); }
   @media print {
     html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -325,7 +323,7 @@
 
     <div class="logos">
       <img src="logo_unsaac.png" alt="Escudo de la UNSAAC">
-      <img src="logo_epiis.jpeg" alt="Logo de la EPIIS">
+      <img src="logo_epiis.png" alt="Logo de la EPIIS">
     </div>
 
     <hr class="rule">
@@ -352,23 +350,6 @@
 
     <div class="place">Cusco – 2026</div>
   </header>
-
-  <nav class="toc" aria-label="Índice">
-    <h2 style="margin-top:34px">Índice</h2>
-    <ol>
-      <li><a href="#s1">Datos generales y declaración de uso de IA</a></li>
-      <li><a href="#s2">Resumen ejecutivo y palabras clave</a></li>
-      <li><a href="#s3">Entorno, repositorio y trazabilidad</a></li>
-      <li><a href="#s4">Arquitectura y decisiones de diseño</a></li>
-      <li><a href="#s5">Desarrollo por hitos</a></li>
-      <li><a href="#s6">Verificación integral</a></li>
-      <li><a href="#s7">Seguridad y preparación de release</a></li>
-      <li><a href="#s8">Bitácora de prompts y verificación</a></li>
-      <li><a href="#s9">Reflexión crítica y aprendizaje</a></li>
-      <li><a href="#s10">Conclusiones y recomendaciones</a></li>
-      <li><a href="#ref">Referencias · Anexos A–D</a></li>
-    </ol>
-  </nav>
 
   <!-- ===================== 1 ===================== -->
   <h2 id="s1">1. Datos generales y declaración de uso de IA</h2>
@@ -861,11 +842,33 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   <code>flutter analyze</code> y <code>flutter test --coverage</code> consta
   verbatim en §6.2.</p>
 
-  <h3>Anexo C. Declaración de IA y originalidad</h3>
-  <p>Declaro que el código entregado es propio y comprendido; utilicé una IA
-  generativa como asistente bajo el método Devin, verifiqué cada aporte con
-  pruebas y asumo la responsabilidad del trabajo. No incluí secretos ni datos
-  personales reales.</p>
+  <h3>Anexo C. El método Devin y declaración de originalidad</h3>
+  <p><strong>¿Qué es el método Devin?</strong> Es una forma disciplinada de
+  trabajar con un asistente de IA (inspirada en el agente de programación
+  «Devin», Cognition, 2025) en la que el estudiante actúa como <em>ingeniero
+  responsable</em> y la IA como <em>asistente supervisado</em>: nunca se acepta
+  código «porque sí». Cada tarea recorre un ciclo de seis pasos:</p>
+  <div class="tbl-wrap"><table>
+    <caption>Tabla C-1. Ciclo del método Devin aplicado en este proyecto.</caption>
+    <thead><tr><th>Paso</th><th>En qué consiste</th><th>Dónde se evidencia</th></tr></thead>
+    <tbody>
+      <tr><th>1. Explorar</th><td>Leer el repositorio y entender capas, contratos y brechas <em>antes</em> de pedir cambios.</td><td>P0 (§8, Anexo A)</td></tr>
+      <tr><th>2. Especificar</th><td>Definir alcance, restricciones y un <em>criterio de aceptación verificable</em> (una prueba que debe pasar).</td><td>P1 · «terminado» por hito</td></tr>
+      <tr><th>3. Delegar</th><td>Dar a la IA un prompt acotado (un archivo/un hito), no una orden vaga.</td><td>P2–P8</td></tr>
+      <tr><th>4. Verificar</th><td>Ejecutar las pruebas y el análisis estático; el código no vale hasta estar en verde.</td><td>§6.2 · <code>flutter test</code> / <code>analyze</code></td></tr>
+      <tr><th>5. Revisar</th><td>Leer el <code>git diff</code>: sin cambios fuera de alcance, sin <code>print</code>, sin secretos.</td><td>P9</td></tr>
+      <tr><th>6. Documentar</th><td>Registrar prompt → decisión → verificación, de forma trazable al commit.</td><td>§8 · <code>docs/bitacora_prompts.md</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Cuando una prueba falla, no se repite «inténtalo de nuevo»: se entrega a la
+  IA el síntoma exacto y se le pide <em>síntoma → causa → arreglo</em> (ciclo
+  P×R), como ocurrió en R1 (reglas de Firestore), R2 (cobertura) y R3 (pruebas de
+  integración). Así el criterio humano —no la IA— decide qué entra al repositorio.</p>
+  <p><strong>Declaración de originalidad.</strong> Declaro que el código entregado
+  es propio y comprendido; utilicé una IA generativa como asistente bajo el método
+  Devin aquí descrito, verifiqué cada aporte con pruebas y asumo la
+  responsabilidad del trabajo. Puedo explicar y defender cualquier línea del
+  repositorio. No incluí secretos ni datos personales reales.</p>
   <p style="margin-top:22px">Firma: __________________________ · Condori Contreras, Alain Armando · 021501 · 30/12/2026</p>
 
   <h3>Anexo D. Lista de cotejo y preparación de la defensa</h3>
