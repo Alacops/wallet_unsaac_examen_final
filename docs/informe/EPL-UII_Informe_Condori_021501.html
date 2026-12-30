@@ -14,8 +14,8 @@
     --code-bg: #f0e8da;
     --ok: #2f6b43;
     --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: Calibri, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --sans: Calibri, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -81,12 +81,12 @@
   .cover .rule { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
   .cover h1 {
     font-family: var(--serif);
-    font-size: clamp(26px, 4.4vw, 36px);
-    line-height: 1.12;
+    font-size: 29px;
+    line-height: 1.15;
     margin: 6px 0 8px;
     text-wrap: balance;
     color: var(--granate);
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .01em;
   }
@@ -107,18 +107,20 @@
   @media print { .cover { page-break-after: always; } }
 
   h2 {
-    font-family: var(--serif);
-    font-size: 25px;
-    margin: 52px 0 6px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 21px;
+    margin: 30px 0 10px;
     padding-bottom: 7px;
-    border-bottom: 2px solid var(--granate);
+    border-bottom: 1px solid var(--granate);
     color: var(--granate);
     text-wrap: balance;
   }
   h3 {
-    font-family: var(--serif);
-    font-size: 19px;
-    margin: 30px 0 4px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 16px;
+    margin: 18px 0 4px;
     color: var(--ink);
   }
   h4 {
@@ -131,9 +133,10 @@
   }
   p { margin: 8px 0; }
   a { color: var(--granate-soft); }
-  ul, ol { margin: 8px 0; padding-left: 22px; }
-  li { margin: 3px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 2px 0; }
   strong { font-weight: 700; }
+  .ok { color: var(--ok); font-weight: 700; }
   code {
     font-family: var(--mono);
     font-size: .88em;
@@ -176,7 +179,7 @@
   }
   th, td {
     border: 1px solid var(--line);
-    padding: 7px 10px;
+    padding: 5px 9px;
     text-align: left;
     vertical-align: top;
   }
@@ -302,7 +305,7 @@
 
   hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
   .lead { font-size: 16.5px; color: var(--ink); }
-  .foot { margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--granate); font-size: 12.5px; color: var(--muted); }
+  .foot { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--granate); font-size: 12.5px; color: var(--muted); }
   @media print {
     html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -691,6 +694,15 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   <code>flutter test --coverage</code> (bloque superior), reproducible con los
   comandos del README sobre <code>coverage/lcov.info</code>.</p>
 
+  <div class="callout">
+    <span class="lbl">Resultado</span>
+    <code>flutter test</code> → <span class="ok">All tests passed! (81)</span> ·
+    <code>flutter analyze</code> → <span class="ok">No issues found!</span> ·
+    integración → <span class="ok">All tests passed! (2)</span> ·
+    cobertura → <span class="ok">72.38 %</span> ·
+    CI (GitHub Actions) → <span class="ok">en verde</span>.
+  </div>
+
   <h3>6.3. Integración y pruebas manuales</h3>
   <p>Las pruebas de integración automatizadas
   (<code>integration_test/wallet_flow_test.dart</code>) ejercitan sobre el
@@ -880,7 +892,7 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
     <li>☑ Capturas reales del dispositivo insertadas (Figuras 3–7).</li>
     <li>☑ Historia con autor único; todos los commits firmados con GPG y verificados en GitHub.</li>
     <li>☑ Integración continua (GitHub Actions) en verde: <code>analyze</code> + <code>test --coverage</code>.</li>
-    <li>Guion de defensa (5 min): arquitectura por capas → un fragmento (reglas por uid o manejo de errores REST) → una corrección hecha a la IA (R1/R2).</li>
+    <li>Guion de defensa (5 min): arquitectura por capas · un fragmento (reglas por uid) · una corrección a la IA (R1/R2).</li>
   </ul>
 
   <p class="foot">Desarrollo de Software II — IF616BIN — UNSAAC · Evaluación Práctica de Laboratorio · Unidad II (EPL-UII) · Cusco 2026</p>
