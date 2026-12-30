@@ -3,8 +3,10 @@
   :root {
     --paper: #f5efe4;
     --ink: #211c17;
-    --granate: #7a1420;
+    --granate: #7a1f2b;
     --granate-soft: #9a2b38;
+    --label-bg: #f2e6d8;
+    --label-ink: #5e1721;
     --gold: #b5873a;
     --muted: #6d6459;
     --line: #ddd2bf;
@@ -27,17 +29,19 @@
       --card: #1e1811;
       --code-bg: #221b13;
       --ok: #7fc295;
+      --label-bg: #2a211a;
+      --label-ink: #e8b7bf;
     }
   }
   :root[data-theme="light"] {
-    --paper: #f5efe4; --ink: #211c17; --granate: #7a1420; --granate-soft: #9a2b38;
+    --paper: #f5efe4; --ink: #211c17; --granate: #7a1f2b; --granate-soft: #9a2b38;
     --gold: #b5873a; --muted: #6d6459; --line: #ddd2bf; --card: #ffffff;
-    --code-bg: #f0e8da; --ok: #2f6b43;
+    --code-bg: #f0e8da; --ok: #2f6b43; --label-bg: #f2e6d8; --label-ink: #5e1721;
   }
   :root[data-theme="dark"] {
     --paper: #16120d; --ink: #ece3d4; --granate: #e0929b; --granate-soft: #cf7b86;
     --gold: #d3a862; --muted: #a79c8c; --line: #342b20; --card: #1e1811;
-    --code-bg: #221b13; --ok: #7fc295;
+    --code-bg: #221b13; --ok: #7fc295; --label-bg: #2a211a; --label-ink: #e8b7bf;
   }
 
   * { box-sizing: border-box; }
@@ -184,6 +188,14 @@
     color: var(--granate);
     font-weight: 700;
   }
+  /* Columna de etiquetas (tablas clave-valor), como la plantilla oficial. */
+  tbody th {
+    background: var(--label-bg);
+    color: var(--label-ink);
+    font-weight: 700;
+    width: 30%;
+    white-space: nowrap;
+  }
   tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--muted) 6%, var(--paper)); }
   .num { font-variant-numeric: tabular-nums; text-align: right; }
 
@@ -232,26 +244,33 @@
 
   .shots {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin: 14px 0 6px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 18px;
+    margin: 16px 0 6px;
+    justify-items: center;
   }
-  .shots figure { margin: 0; }
+  .shots figure { margin: 0; text-align: center; }
   .shots img {
-    width: 100%;
+    max-height: 600px;
+    width: auto;
+    max-width: 100%;
     height: auto;
     display: block;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--paper);
+    margin: 0 auto;
+    border: 6px solid #2b2420;
+    border-radius: 22px;
+    background: #2b2420;
+    box-shadow: 0 2px 10px rgba(0,0,0,.18);
   }
   .shots figcaption {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
-    margin-top: 6px;
+    margin-top: 8px;
     text-align: center;
+    max-width: 320px;
   }
-  @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+  @media print { .shots img { max-height: 540px; } .shots { page-break-inside: avoid; } }
+  @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
 
   .arch { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 6px; }
   .arch-row { display: flex; justify-content: center; }
@@ -306,7 +325,7 @@
 
     <div class="logos">
       <img src="logo_unsaac.png" alt="Escudo de la UNSAAC">
-      <img src="logo_epiis.png" alt="Logo de la EPIIS">
+      <img src="logo_epiis.jpeg" alt="Logo de la EPIIS">
     </div>
 
     <hr class="rule">
@@ -471,6 +490,19 @@ d10c97e G test(release): prueba de perfil, benchmark y cobertura 72.38% (H5)
 9ee44f7 G feat(wallet): implementa MovementUpdated y manejo de errores del bloc (H1)
 77956a6 G chore: actualiza analysis_options tras flutter pub get
 c1ec5db G chore: linea base del release candidate 2.0</code></pre>
+
+  <pre><code>$ git status --short
+            # (vacío: el árbol de trabajo está limpio)
+
+$ git describe --tags --always
+v2.0.0-rc2
+
+$ git tag -n
+v2.0.0-rc2   Wallet UNSAAC - Release candidate 2.0 (Examen Practico Final...)
+
+$ git remote -v
+origin  https://github.com/Alacops/wallet_unsaac_examen_final.git (fetch)
+origin  https://github.com/Alacops/wallet_unsaac_examen_final.git (push)</code></pre>
 
   <h3>3.3. Estructura del proyecto</h3>
   <p>El código se organiza por funcionalidades con dependencia unidireccional
