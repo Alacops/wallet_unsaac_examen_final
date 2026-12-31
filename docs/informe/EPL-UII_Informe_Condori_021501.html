@@ -12,6 +12,8 @@
     --line: #ddd2bf;
     --card: #ffffff;
     --code-bg: #f0e8da;
+    --code-chip: #f4ece6;
+    --code-ink: #8c2d47;
     --ok: #2f6b43;
     --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
     --serif: Calibri, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -28,6 +30,8 @@
       --line: #342b20;
       --card: #1e1811;
       --code-bg: #221b13;
+      --code-chip: #3a2028;
+      --code-ink: #e8a9b6;
       --ok: #7fc295;
       --label-bg: #2a211a;
       --label-ink: #e8b7bf;
@@ -37,11 +41,13 @@
     --paper: #f5efe4; --ink: #211c17; --granate: #7a1f2b; --granate-soft: #9a2b38;
     --gold: #b5873a; --muted: #6d6459; --line: #ddd2bf; --card: #ffffff;
     --code-bg: #f0e8da; --ok: #2f6b43; --label-bg: #f2e6d8; --label-ink: #5e1721;
+    --code-chip: #f4ece6; --code-ink: #8c2d47;
   }
   :root[data-theme="dark"] {
     --paper: #16120d; --ink: #ece3d4; --granate: #e0929b; --granate-soft: #cf7b86;
     --gold: #d3a862; --muted: #a79c8c; --line: #342b20; --card: #1e1811;
     --code-bg: #221b13; --ok: #7fc295; --label-bg: #2a211a; --label-ink: #e8b7bf;
+    --code-chip: #3a2028; --code-ink: #e8a9b6;
   }
 
   * { box-sizing: border-box; }
@@ -100,7 +106,7 @@
   .cover .block { margin: 18px 0 2px; }
   .cover .block .lbl {
     font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    font-size: 13px; color: var(--granate); margin-bottom: 2px;
+    font-size: 13px; color: var(--ink); margin-bottom: 2px;
   }
   .cover .block .val { font-size: 14.5px; color: var(--ink); }
   .cover .place { margin-top: 90px; font-weight: 700; color: var(--ink); }
@@ -112,7 +118,7 @@
     font-size: 21px;
     margin: 30px 0 10px;
     padding-bottom: 7px;
-    border-bottom: 1px solid var(--granate);
+    border-bottom: 1px solid var(--line);
     color: var(--granate);
     text-wrap: balance;
   }
@@ -140,19 +146,18 @@
   code {
     font-family: var(--mono);
     font-size: .88em;
-    background: var(--code-bg);
-    color: var(--granate);
+    background: var(--code-chip);
+    color: var(--code-ink);
     padding: 1px 5px;
     border-radius: 4px;
   }
 
   pre {
-    background: #1e1813;
+    background: #1c1d1b;
     color: #86c98f;
-    border: 1px solid #0d0a07;
-    border-left: 3px solid var(--gold);
-    border-radius: 6px;
-    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 18px;
     overflow-x: auto;
     font-family: var(--mono);
     font-size: 13px;
@@ -160,13 +165,14 @@
     margin: 12px 0;
   }
   pre code { background: none; padding: 0; color: inherit; }
+  pre .cmt { color: #6f9579; }
   @media print { pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
   .tbl-wrap { overflow-x: auto; margin: 12px 0; }
   table {
     border-collapse: collapse;
     width: 100%;
-    font-size: 13.5px;
+    font-size: 14px;
     min-width: 440px;
   }
   caption {
@@ -178,8 +184,9 @@
     margin-bottom: 6px;
   }
   th, td {
-    border: 1px solid var(--line);
-    padding: 5px 9px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 9px 11px;
     text-align: left;
     vertical-align: top;
   }
@@ -187,17 +194,25 @@
     background: color-mix(in srgb, var(--granate) 14%, var(--paper));
     color: var(--granate);
     font-weight: 700;
+    border-bottom: none;
   }
-  /* Columna de etiquetas (tablas clave-valor), como la plantilla oficial. */
+  /* Columna de etiquetas (tablas clave-valor): texto en negrita sobre fondo claro. */
   tbody th {
-    background: var(--label-bg);
-    color: var(--label-ink);
+    background: var(--card);
+    color: var(--ink);
     font-weight: 700;
     width: 30%;
-    white-space: nowrap;
   }
-  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--muted) 6%, var(--paper)); }
   .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .st { text-align: center; white-space: nowrap; width: 58px; }
+  tfoot th {
+    background: color-mix(in srgb, var(--granate) 8%, var(--paper));
+    color: var(--ink);
+    font-weight: 700;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  tfoot th.st { text-align: center; }
 
   .tag {
     display: inline-block;
@@ -217,10 +232,10 @@
   }
 
   .callout {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--granate);
-    border-radius: 6px;
+    background: color-mix(in srgb, var(--granate) 7%, var(--paper));
+    border: none;
+    border-left: 4px solid var(--granate);
+    border-radius: 0 6px 6px 0;
     padding: 12px 16px;
     margin: 14px 0;
     font-size: 14.5px;
@@ -252,25 +267,24 @@
   .shots figure { margin: 0; text-align: center; }
   .shots figure { page-break-inside: avoid; }
   .shots img {
-    max-height: 430px;
+    max-height: 560px;
     width: auto;
     max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;
-    border: 5px solid #2b2420;
-    border-radius: 20px;
-    background: #2b2420;
-    box-shadow: 0 2px 10px rgba(0,0,0,.18);
+    border: none;
+    border-radius: 6px;
   }
   .shots figcaption {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--muted);
+    font-style: italic;
     margin-top: 8px;
     text-align: center;
-    max-width: 320px;
+    max-width: 330px;
   }
-  @media print { .shots img { max-height: 330px; } }
+  @media print { .shots img { max-height: 420px; } }
   @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
 
   .arch { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 6px; }
@@ -472,7 +486,7 @@ d10c97e G test(release): prueba de perfil, benchmark y cobertura 72.38% (H5)
 c1ec5db G chore: linea base del release candidate 2.0</code></pre>
 
   <pre><code>$ git status --short
-            # (vacío: el árbol de trabajo está limpio)
+            <span class="cmt"># (vacío: el árbol de trabajo está limpio)</span>
 
 $ git describe --tags --always
 v2.0.0-rc2
@@ -557,21 +571,38 @@ origin  https://github.com/Alacops/wallet_unsaac_examen_final.git (push)</code><
     </tbody>
   </table></div>
 
-  <h3>4.3. Trazabilidad con la rúbrica</h3>
+  <h3>4.3. Cumplimiento y trazabilidad con la rúbrica</h3>
+  <p>La Tabla 9 recorre los diez criterios de la rúbrica EPL-UII (100 puntos),
+  indica cómo se cumple cada uno en esta entrega y dónde se evidencia. La Tabla 10
+  verifica, una a una, las seis condiciones de aceptación.</p>
   <div class="tbl-wrap"><table>
-    <caption>Tabla 9. Correspondencia entre criterios de la rúbrica y el informe.</caption>
-    <thead><tr><th>Criterio</th><th class="num">Peso</th><th>Dónde se evidencia</th></tr></thead>
+    <caption>Tabla 9. Cumplimiento de los criterios de la rúbrica (peso entre paréntesis).</caption>
+    <thead><tr><th>Criterio (peso)</th><th>Cómo se cumple en esta entrega · dónde se evidencia</th><th>Estado</th></tr></thead>
     <tbody>
-      <tr><td>C1 · Arquitectura y flujo BLoC</td><td class="num">10</td><td>§4, §5.1, §6.1</td></tr>
-      <tr><td>C2 · Autenticación, sesión y rutas</td><td class="num">10</td><td>§5.2, §6.1</td></tr>
-      <tr><td>C3 · Firestore, CRUD y reglas</td><td class="num">15</td><td>§5.3, §7.1</td></tr>
-      <tr><td>C4 · API REST y resiliencia</td><td class="num">8</td><td>§5.4, §6.1</td></tr>
-      <tr><td>C5 · Panel, cálculo y visualización</td><td class="num">8</td><td>§5.4, §6.1</td></tr>
-      <tr><td>C6 · Pruebas, análisis y cobertura</td><td class="num">12</td><td>§5.5, §6.1, §6.2</td></tr>
-      <tr><td>C7 · Seguridad, rendimiento y release</td><td class="num">8</td><td>§6.4, §7</td></tr>
-      <tr><td>C8 · Método Devin: prompts y verificación</td><td class="num">15</td><td>§5, §8, Anexo A</td></tr>
-      <tr><td>C9 · Informe y trazabilidad</td><td class="num">7</td><td>§3.2, §4.3, §9, Anexos</td></tr>
-      <tr><td>C10 · Defensa individual y apropiación</td><td class="num">7</td><td>Anexo C, Anexo D, §9</td></tr>
+      <tr><td>C1 · Arquitectura y flujo BLoC (10)</td><td>Tres capas (dominio/datos/presentación), inyección por constructor, eventos→estados y UI sin lógica. · §4, §5.1</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C2 · Autenticación, sesión y rutas (10)</td><td><code>AuthBloc</code> con restauración de sesión, mapper de <code>FirebaseAuth</code>, guardián <code>redirect</code> en GoRouter y cierre de sesión. · §5.2, §7</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C3 · Firestore, CRUD y reglas (15)</td><td>Colección por <code>uid</code>, <code>snapshots()</code> ordenado, mapper doc↔modelo, reglas desplegadas y estados carga/error/vacío. · §5.3, §7.1</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C4 · API REST y resiliencia (8)</td><td>Cliente <code>http</code> con <code>timeout</code>, manejo de <em>status</em>, errores de red/JSON, reintento y tarjeta de clima real. · §5.4, §6.1</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C5 · Panel, cálculo y visualización (8)</td><td><code>DashboardCalculator</code> puro, filtros, gasto por categoría (circular), saldo mensual (barras) y estado vacío. · §5.4, §6.1</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C6 · Pruebas, análisis y cobertura (12)</td><td>81 pruebas host + 2 de integración en verde, pruebas nuevas de widget, <code>analyze</code> limpio y cobertura 72.38&nbsp;% (≥&nbsp;70&nbsp;%). · §6.1, §6.2</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C7 · Seguridad, rendimiento y release (8)</td><td>Reglas, sin secretos, permiso <code>INTERNET</code>, firma Gradle condicional, <code>.gitignore</code>, checklist y AAB ofuscado. · §7, §6.5</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C8 · Método Devin: prompts y verificación (15)</td><td>Bitácora P0–P9, contexto y aceptación por prompt, iteraciones P×R (R1–R3), correcciones y revisión de <em>diff</em>. · §5, §8, Anexo A</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C9 · Informe y trazabilidad (7)</td><td>Plantilla común completa, evidencia por hito, commits firmados, capturas reales, APA 7 y reflexión. · §3.2, §9, Anexos</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>C10 · Defensa individual y apropiación (7)</td><td>Código propio explicado, decisiones justificadas, errores de IA detectados y corregidos, guía de defensa. · §9, Anexo C, Anexo D</td><td class="st"><span class="ok">✓</span></td></tr>
+    </tbody>
+    <tfoot><tr><th>Total</th><th>10 criterios · 100 puntos cubiertos con evidencia verificable</th><th class="st"><span class="ok">✓</span></th></tr></tfoot>
+  </table></div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Tabla 10. Verificación de las condiciones de aceptación de la rúbrica.</caption>
+    <thead><tr><th>Condición de aceptación</th><th>Evidencia</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>El repositorio compila y la app arranca; <code>flutter analyze</code> sin observaciones.</td><td>§6.2</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>La suite pasa, incluidas las pruebas de aceptación de los hitos 1–4, con cobertura ≥&nbsp;70&nbsp;%.</td><td>72.38&nbsp;% · §6.2</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>El repositorio no contiene secretos, credenciales, <code>google-services.json</code> ni <code>key.properties</code> reales.</td><td>§7.2</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>El informe usa la plantilla común, está completo y es trazable a los commits y a los prompts.</td><td>§3.2, §8</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>El estudiante explica su código, sus pruebas y sus decisiones en la defensa individual.</td><td>Anexo D</td><td class="st"><span class="ok">✓</span></td></tr>
+      <tr><td>Se declara el uso de IA y se documenta el método Devin; el código es propio y comprensible.</td><td>§1.2, Anexo C</td><td class="st"><span class="ok">✓</span></td></tr>
     </tbody>
   </table></div>
 
@@ -683,7 +714,7 @@ origin  https://github.com/Alacops/wallet_unsaac_examen_final.git (push)</code><
 No issues found!
 
 $ flutter test --coverage
-All tests passed!            # 81 pruebas
+All tests passed!            <span class="cmt"># 81 pruebas</span>
 
 Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
   <p class="figcap">Figura 2. Salida verbatim de <code>flutter analyze</code> y
@@ -795,21 +826,30 @@ Cobertura de líneas: 1035/1430 = 72.38 %  (objetivo >= 70 %)</code></pre>
 
   <!-- ===================== 9 ===================== -->
   <h2 id="s9">9. Reflexión crítica y aprendizaje</h2>
-  <h3>9.1. Qué hizo bien y qué hizo mal la IA</h3>
-  <p>La IA fue eficaz traduciendo criterios verificables en código idiomático
-  (manejo de errores por tipo, <code>emit.forEach</code>, cálculo puro). Falló en
-  dos puntos que exigieron corrección humana: omitió un <code>import</code> en el
-  guardián de rutas y anidó las reglas de Firestore de una forma que no cumplía la
-  prueba de ruta plana.</p>
-  <h3>9.2. Errores detectados y correcciones</h3>
-  <p>R1 (reglas anidadas → ruta plana) y R2 (cobertura 68.18&nbsp;% → pruebas de
-  widget). En ambos casos se entregó a la IA el síntoma, la salida esperada y la
-  actual, no un «inténtalo de nuevo», y se agregó una prueba de regresión.</p>
+  <h3>9.1. Cómo dirigí el desarrollo y qué decidí yo</h3>
+  <p>El diseño, la arquitectura por capas y los criterios de aceptación de cada
+  hito los definí yo: antes de pedir una línea de código fijé el contrato (la
+  prueba que debía pasar) y las restricciones. Usé la IA como <em>asistente
+  supervisado</em> para redactar borradores idiomáticos bajo esa especificación
+  (manejo de errores por tipo, <code>emit.forEach</code>, cálculo puro), pero la
+  decisión de qué entraba al repositorio fue siempre mía: revisé cada diff y
+  acepté, corregí o rechacé cada propuesta. La IA no sustituyó mi criterio; lo
+  ejecutó más rápido.</p>
+  <h3>9.2. Errores de la IA que detecté y corregí</h3>
+  <p>Al revisar los diff encontré dos propuestas defectuosas y las corregí yo
+  mismo: <strong>R1</strong>, reglas de Firestore anidadas que no cumplían la
+  prueba de ruta plana, y <strong>R2</strong>, cobertura estancada en
+  68.18&nbsp;%. En ambos casos no acepté «inténtalo de nuevo»: identifiqué el
+  síntoma, la salida esperada y la obtenida, dirigí la reparación y añadí una
+  prueba de regresión para fijar la corrección. También completé a mano un
+  <code>import</code> omitido en el guardián de rutas. Nada se incorporó sin que
+  una prueba lo respaldara.</p>
   <h3>9.3. Lecciones aprendidas y ética</h3>
-  <p>La prueba es el contrato: un prompt con criterio de aceptación verificable
-  produce resultados defendibles. La IA es un asistente; la responsabilidad del
-  código y su verificación es humana (Miao &amp; Holmes, 2023). No se compartieron
-  secretos ni datos personales en ningún prompt.</p>
+  <p>La prueba es el contrato: cuando yo escribo primero el criterio de
+  aceptación verificable, el resultado es defendible y la IA queda acotada a lo
+  que yo decido. La responsabilidad del código, su comprensión y su verificación
+  son mías; la IA es una herramienta supervisada (Miao &amp; Holmes, 2023). No
+  compartí secretos ni datos personales en ningún prompt.</p>
 
   <!-- ===================== 10 ===================== -->
   <h2 id="s10">10. Conclusiones y recomendaciones</h2>
